@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T12:00:00.000Z",
+  "title": "Design System: 404COFFEENOTFOUND",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Soft Black", "canonical": "#292929", "tonalRamp": ["#0f0f0f", "#1a1a1a", "#292929", "#4a4a4a", "#6b6b6b", "#8e8e8e", "#bdbdbd", "#e5e5e5"] },
+      "white": { "role": "neutral", "displayName": "White", "canonical": "#FFFFFF", "tonalRamp": ["#bdbdbd", "#d0d0d0", "#e0e0e0", "#ebebeb", "#f2f2f2", "#f7f7f7", "#fbfbfb", "#ffffff"] },
+      "line": { "role": "neutral", "displayName": "Light Gray", "canonical": "#e5e5e5", "tonalRamp": ["#8e8e8e", "#a5a5a5", "#bdbdbd", "#cfcfcf", "#dadada", "#e5e5e5", "#efefef", "#f7f7f7"] },
+      "mist": { "role": "neutral", "displayName": "Mid Gray", "canonical": "#bdbdbd", "tonalRamp": ["#4a4a4a", "#6b6b6b", "#8e8e8e", "#a5a5a5", "#bdbdbd", "#cfcfcf", "#e0e0e0", "#f0f0f0"] },
+      "sand": { "role": "neutral", "displayName": "Beige Stage", "canonical": "#f0e8d8", "tonalRamp": ["#a89a7c", "#c0b393", "#cdbf9f", "#e3d8c0", "#ece2cc", "#f0e8d8", "#f6f0e3", "#fbf6ee"] },
+      "vermilion": { "role": "secondary", "displayName": "Vermilion Mug", "canonical": "#e5482e", "tonalRamp": ["#5a150a", "#7e2111", "#b6331c", "#e5482e", "#ec7260", "#f5806a", "#f8a899", "#fcd5cc"] },
+      "cobalt": { "role": "secondary", "displayName": "Cobalt Cup", "canonical": "#7189f0", "tonalRamp": ["#1e2a66", "#2f419b", "#4f66d1", "#7189f0", "#8fa2f3", "#a9c8e8", "#d6e6f6", "#eef4fb"] },
+      "sage": { "role": "secondary", "displayName": "Sage Cup", "canonical": "#5c8a68", "tonalRamp": ["#1d3324", "#2f5139", "#44704f", "#5c8a68", "#8db596", "#a9c9b1", "#c3dec9", "#e4f0e7"] },
+      "butter": { "role": "secondary", "displayName": "Butter Cup", "canonical": "#f3c34f", "tonalRamp": ["#5e4710", "#8c6a17", "#c8992b", "#f3c34f", "#f6d176", "#fadf91", "#fcecb9", "#fef6dc"] },
+      "roast": { "role": "tertiary", "displayName": "Roast Brown", "canonical": "#6f4e37", "tonalRamp": ["#1f140d", "#46301f", "#5a3f2b", "#6f4e37", "#9a5a2e", "#c47a45", "#e2a870", "#f3d4b5"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Error Line", "purpose": "Hero title only, Pixelify Sans." },
+      "title": { "displayName": "Card Title", "purpose": "Menu card names and short titles, Pixelify Sans." },
+      "body": { "displayName": "Reading", "purpose": "All paragraphs, Outfit." },
+      "label": { "displayName": "System Label", "purpose": "Status lines and window title bars, Silkscreen uppercase." },
+      "button": { "displayName": "Control", "purpose": "Button labels, Pixelify Sans uppercase." }
+    },
+    "shadows": [
+      { "name": "bevel-rest", "value": "inset 2px 2px 0 var(--btn-hi), inset -2px -2px 0 var(--btn-lo)", "purpose": "Raised bevel on every button." },
+      { "name": "bevel-pressed", "value": "inset 2px 2px 0 var(--btn-lo), inset -2px -2px 0 var(--btn-hi)", "purpose": "Inverted bevel on :active." },
+      { "name": "scrim", "value": "rgb(41 41 41 / 0.45)", "purpose": "Flat dialog backdrop; no blur." }
+    ],
+    "motion": [
+      { "name": "ease-out-strong", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Rise, reveal, button lift, notice and menu entry." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Order drawer slide, 340ms." },
+      { "name": "steps-type", "value": "steps(var(--chars), start) at 42ms per char (hero), 30ms (terminal)", "purpose": "Typewriter reveal with clip-path." },
+      { "name": "cursor-blink", "value": "1060ms steps(1, end)", "purpose": "Block cursor and LED blink, five cycles then rest." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "40rem" },
+      { "name": "lg", "value": "64rem" },
+      { "name": "hero-two-column", "value": "44rem (container query)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Soft-black bevelled square for the main action.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Explore menu</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 20px; border:2px solid #292929; border-radius:0; font-family:'Pixelify Sans','Courier New',monospace; font-size:16px; font-weight:500; letter-spacing:0.06em; line-height:1; text-transform:uppercase; cursor:pointer; transition:background-color 120ms ease, transform 140ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-primary { background:#292929; color:#fff; box-shadow: inset 2px 2px 0 #666, inset -2px -2px 0 #000; } .ds-btn-primary:hover { background:#3a3a3a; transform:translateY(-1px); } .ds-btn-primary:active { transform:translateY(1px); box-shadow: inset 2px 2px 0 #000, inset -2px -2px 0 #666; } .ds-btn:focus-visible { outline:3px solid #292929; outline-offset:3px; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Light-gray bevelled square for secondary actions.",
+      "html": "<button class=\"ds-btn ds-btn-default\">Find our coffee</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 20px; border:2px solid #292929; border-radius:0; font-family:'Pixelify Sans','Courier New',monospace; font-size:16px; font-weight:500; letter-spacing:0.06em; line-height:1; text-transform:uppercase; cursor:pointer; transition:background-color 120ms ease, transform 140ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-default { background:#e5e5e5; color:#292929; box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #8e8e8e; } .ds-btn-default:hover { background:#efefef; transform:translateY(-1px); } .ds-btn-default:active { transform:translateY(1px); box-shadow: inset 2px 2px 0 #8e8e8e, inset -2px -2px 0 #fff; } .ds-btn:focus-visible { outline:3px solid #292929; outline-offset:3px; }"
+    },
+    {
+      "name": "Menu Window Card",
+      "kind": "card",
+      "refersTo": "window",
+      "description": "Title-bar window holding a drink on its beige stage, name, price and add button.",
+      "html": "<article class=\"ds-win\"><div class=\"ds-win-bar\"><span>latte.bmp</span><span class=\"ds-dots\"><i></i><i></i><i></i></span></div><div class=\"ds-stage\"></div><div class=\"ds-body\"><div class=\"ds-row\"><h3>Latte</h3><span class=\"ds-price\">R$ 14,00</span></div><p>Steamed milk over a double shot.</p></div></article>",
+      "css": ".ds-win { border:2px solid #292929; background:#fff; max-width:260px; } .ds-win-bar { display:flex; justify-content:space-between; align-items:center; min-height:28px; padding:4px 8px; background:#292929; color:#fff; font-family:Silkscreen,'Pixelify Sans',monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; } .ds-dots { display:flex; gap:3px; } .ds-dots i { width:8px; height:8px; border:1px solid #fff; } .ds-dots i:last-child { background:#fff; } .ds-stage { height:120px; background:#f0e8d8; border-block:2px solid #292929; } .ds-body { padding:12px; font-family:Outfit,system-ui,sans-serif; color:#4a4a4a; } .ds-row { display:flex; justify-content:space-between; align-items:baseline; } .ds-row h3 { margin:0; font-family:'Pixelify Sans',monospace; font-size:24px; font-weight:600; color:#292929; } .ds-price { font-family:'Pixelify Sans',monospace; font-size:18px; font-weight:600; color:#292929; } .ds-body p { margin:8px 0 0; font-size:15px; }"
+    },
+    {
+      "name": "Status Bar",
+      "kind": "custom",
+      "refersTo": "window-bar",
+      "description": "Silkscreen status line with LED, ruled in ink; opens the hero.",
+      "html": "<p class=\"ds-status\"><span class=\"ds-led\"></span>System status: coffee not found</p>",
+      "css": ".ds-status { display:flex; align-items:center; gap:10px; margin:0; padding-bottom:12px; border-bottom:2px solid #292929; font-family:Silkscreen,'Pixelify Sans',monospace; font-size:14px; letter-spacing:0.05em; text-transform:uppercase; color:#292929; } .ds-led { width:10px; height:10px; background:#e5482e; }"
+    },
+    {
+      "name": "Brew Bar",
+      "kind": "custom",
+      "refersTo": "window-bar",
+      "description": "20 square cells, 15 filled, stalled by design.",
+      "html": "<div class=\"ds-brew\"><span>Brewing...</span><span class=\"ds-cells\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></span></div>",
+      "css": ".ds-brew { display:flex; align-items:center; gap:12px; padding-top:12px; border-top:2px solid #292929; font-family:Silkscreen,monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; } .ds-cells { display:flex; gap:3px; } .ds-cells i { width:8px; height:14px; border:1px solid #292929; } .ds-cells i.on { background:#292929; }"
+    },
+    {
+      "name": "Dither Divider",
+      "kind": "custom",
+      "refersTo": "window-bar",
+      "description": "4px checkerboard strip used between sections.",
+      "html": "<div class=\"ds-rule\"></div>",
+      "css": ".ds-rule { height:4px; background-image:conic-gradient(#292929 25%, transparent 0 50%, #292929 0 75%, transparent 0); background-size:4px 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Error Page That Serves Coffee",
+    "overview": "The page is a 404 screen from an old operating system that turns out to be a cafe. The chrome is strictly neutral (white, light gray, beige, soft black) and borrowed from early OS dialogs: square bevelled controls, title-bar windows, a dither strip for dividers, a block cursor. Colour is withheld from the interface and spent only on the cups and drinks, which sit on flat beige or tinted stages inside pixel-art SVGs. The joke is played straight: status LED, system-status line, a stalled brew bar.\n\nDensity is calm. Pixel detail is discreet and contemporary rather than nostalgic cosplay: one window metaphor, one button anatomy, one divider. Motion is authored once (the hero typewriter, rise and brew bar) plus a terminal typing moment, and everything is gated by prefers-reduced-motion.",
+    "keyCharacteristics": [
+      "Neutral chrome, colour only inside illustrations.",
+      "Zero border radius everywhere; 2px ink borders define every object.",
+      "Bevels are inset 2px highlight and shade, never blurred shadows.",
+      "Windows (title bar plus body) only where the thing is a document.",
+      "Pixel-art SVGs generated by script on one grid, crisp edges, no gradients."
+    ],
+    "rules": [
+      { "name": "The Colour-In-The-Cup Rule", "body": "Hue appears only in cups, drinks and their stages. Buttons, borders, text and windows stay neutral.", "section": "colors" },
+      { "name": "The Brown Is Never The Ground Rule", "body": "Roast and caramel are liquid colours; they never fill a section or surface.", "section": "colors" },
+      { "name": "The Pixel-For-Short Rule", "body": "Pixel faces carry labels and short titles; paragraphs are always Outfit.", "section": "typography" },
+      { "name": "The No-Soft-Shadow Rule", "body": "No blurred or offset drop shadows. Depth is a bevel or a border.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep chrome in white, grays, beige and soft black; put hue only in cup and drink art.",
+      "Do build every control from the bevel anatomy: 2px ink border, inset 2px highlight and shade, radius 0.",
+      "Do frame documents (menu card, terminal, drawer, notice, map) as title-bar windows.",
+      "Do generate illustrations with scripts/art on one pixel grid with crisp edges.",
+      "Do gate every animation with prefers-reduced-motion: no-preference and keep the page fully legible without it.",
+      "Do keep tap targets at 44px minimum and the 3px focus outline."
+    ],
+    "donts": [
+      "Don't add rounded corners, blurred shadows or gradients to the interface or the art.",
+      "Don't use brown as a surface colour or add an accent hue to buttons and text.",
+      "Don't set paragraphs in a pixel face.",
+      "Don't add decorative motion beyond the hero and terminal moments."
+    ]
+  }
+}

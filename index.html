@@ -1,72 +1,98 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404CoffeeNotFound</title>
-</head>
+    <!--
+      Brazilian Portuguese is the primary language. English is the secondary one and is
+      selected with ?lang=en, the language switcher, or a saved choice. The text below is the
+      pt-BR version; src/i18n/language.ts swaps it when English is active.
+    -->
+    <title>404COFFEENOTFOUND | Café Especial e Cafeteria Criativa</title>
+    <meta
+      name="description"
+      content="Conheça a 404COFFEENOTFOUND, uma experiência criativa de café especial inspirada em interfaces retrô, ótimo café e ideias inesperadas."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#ffffff" />
 
-<body>
-    <header id="header" class="header">
-        <h1 class="hero-text"><strong>404COFFEENOTFOUND</strong></h1>
-        <h2 class="brand-slogan">NO COFFEE. NO COMPILATION</h2>
-        <h3 class="subtitle"><em>fatal error: caffeine_required</em></h3>
-    </header>
+    <!-- PLACEHOLDER URL: set VITE_SITE_URL in .env before publishing. -->
+    <link rel="canonical" href="%VITE_SITE_URL%%BASE_URL%" />
+    <link rel="alternate" hreflang="pt-BR" href="%VITE_SITE_URL%%BASE_URL%" />
+    <link rel="alternate" hreflang="en" href="%VITE_SITE_URL%%BASE_URL%?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="%VITE_SITE_URL%%BASE_URL%" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <nav id="navbar" class="navbar">
-        <ul class="nav-list">
-            <li class="navitem"><a class="navlink" href="/home">Home</a></li>
-            <li class="navitem"><a class="navlink" href="/About">About Us</a></li>
-            <li class="navitem"><a class="navlink" href="/Trendings">Recently Deployed</a></li>
-            <li class="navitem"><a class="navlink" href="/Products">Our Coffee Brews</a></li>
-            <li class="navitem"><a class="navlink" href="/Social">Our Social Media</a></li>
-        </ul>
-    </nav>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="404COFFEENOTFOUND" />
+    <meta property="og:title" content="404COFFEENOTFOUND | Café Especial e Cafeteria Criativa" />
+    <meta
+      property="og:description"
+      content="Café não encontrado. Por favor, passe outro. Uma cafeteria fictícia de café especial criada como uma página 404 retrô."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%%BASE_URL%" />
+    <meta property="og:image" content="%VITE_SITE_URL%%BASE_URL%og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="O número 404 desenhado em pixels, com uma caneca de café vermelha no lugar do zero"
+    />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
 
-    <main id="main" class="main">
-        <section class="trending-section">
-            <h2 class="trending-header">Recently Deployed</h2>
-            <p class="trending-subtitle">Fresh Builds, Straight from the Brew</p>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="404COFFEENOTFOUND | Café Especial e Cafeteria Criativa" />
+    <meta
+      name="twitter:description"
+      content="Café não encontrado. Por favor, passe outro. Uma cafeteria fictícia de café especial criada como uma página 404 retrô."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%%BASE_URL%og-image.png" />
 
-            <ol class="trending-list product-list">
-                <li class="product-item">
-                    <h4 class="product-title">Whitelabel</h4>
-                    <h5 class="product-tags">Espresso · Oat Milk · Silky Foam</h5>
-                    <p class="product-description">Silken oat milk delicately infused with vanilla, harmonized with the
-                        nuanced notes of light-roast
-                        espresso. Crowned with a cloud of velvety microfoam and finished with a delicate veil of
-                        cinnamon
-                        and fine sugar.
-                    </p>
-                </li>
-                <li class="product-item">
-                    <h4 class="product-title">Segmentation Fault</h4>
-                    <h5 class="product-tags">Espresso · Dark Chocolate · Orange Zest</h5>
-                    <p class="product-description">Bold espresso meets rich dark chocolate and a delicate touch of orange zest, creating a refined
-                        balance of depth and brightness.</p>
-                </li>
-                <li class="product-item">
-                    <h4 class="product-title">Cache Me If You Can</h4>
-                    <h5 class="product-tags">Espresso · Salted Caramel · Cold Foam</h5>
-                    <p class="product-description">Rich espresso meets velvety salted caramel, crowned with a cloud of chilled foam for an indulgent
-                        yet impeccably balanced finish.</p>
-                </li>
-                <li class="product-item">
-                    <h4 class="product-title">MATCHA.exe</h4>
-                    <h5 class="product-tags">Matcha · Vanilla · Oat Milk</h5>
-                    <p class="product-description">Ceremonial matcha blended with silky nutmeg milk and delicate vanilla, delivering a smooth,
-                        earthy finish with understated sweetness.</p>
-                </li>
-                <li class="product-item">
-                    <h4 class="product-title">Null Pointer</h4>
-                    <h5 class="product-tags">Cold Brew · Tonic · Lemon Zest</h5>
-                    <p class="product-description">Slow-steeped cold brew meets sparkling tonic and a hint of lemon zest, creating a crisp,
-                        citrus-forward expression of modern coffee.</p>
-                </li>
-            </ol>
-        </section>
-    </main>
-</body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
 
+    <!--
+      Structured data. The café is fictional, so only what is true is declared: name,
+      description, URL and image. Add address, telephone and openingHours here once real
+      details exist. No reviews, ratings or products are declared on purpose.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "404COFFEENOTFOUND",
+        "description": "Uma cafeteria fictícia de café especial, criada como projeto de portfólio frontend e desenhada como uma página de erro 404 retrô.",
+        "inLanguage": ["pt-BR", "en"],
+        "url": "%VITE_SITE_URL%%BASE_URL%",
+        "image": "%VITE_SITE_URL%%BASE_URL%og-image.png",
+        "servesCuisine": "Coffee"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="font-family: sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem">
+        <h1>404COFFEENOTFOUND</h1>
+        <p>Café não encontrado. Por favor, passe outro.</p>
+        <p>
+          Uma cafeteria fictícia de café especial: espresso, cappuccino, latte e cold brew, com
+          mesas compridas, Wi-Fi e tomadas. Ative o JavaScript para ver o cardápio e montar um
+          pedido.
+        </p>
+        <p lang="en">
+          A fictional specialty café: espresso, cappuccino, latte and cold brew. Enable JavaScript
+          to browse the menu and build an order.
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

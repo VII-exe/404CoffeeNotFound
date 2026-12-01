@@ -1,0 +1,652 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Tokens                                                              */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #292929;
+  --color-ink-soft: #4a4a4a;
+  --color-line: #e5e5e5;
+  --color-mist: #bdbdbd;
+  --color-sand: #f0e8d8;
+  --color-sand-deep: #e3d8c0;
+  --color-roast: #6f4e37;
+  --color-caramel: #c47a45;
+  --color-signal: #e5482e;
+
+  --font-pixel: 'Pixelify Sans', 'Courier New', monospace;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-bit: 'Silkscreen', 'Pixelify Sans', monospace;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--color-ink) var(--color-line);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout helpers                                                      */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .wrap {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* 2 px checkerboard strip: the dither used as a divider */
+  .pixel-rule {
+    height: 4px;
+    background-image: conic-gradient(
+      var(--color-ink) 25%,
+      transparent 0 50%,
+      var(--color-ink) 0 75%,
+      transparent 0
+    );
+    background-size: 4px 4px;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Retro button                                                      */
+  /* ---------------------------------------------------------------- */
+  .retro-btn {
+    --btn-face: var(--color-line);
+    --btn-face-hover: #efefef;
+    --btn-fg: var(--color-ink);
+    --btn-hi: #fff;
+    --btn-lo: #8e8e8e;
+
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 0;
+    background: var(--btn-face);
+    box-shadow:
+      inset 2px 2px 0 var(--btn-hi),
+      inset -2px -2px 0 var(--btn-lo);
+    color: var(--btn-fg);
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition:
+      background-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .retro-btn[data-variant='primary'] {
+    --btn-face: var(--color-ink);
+    --btn-face-hover: #3a3a3a;
+    --btn-fg: #fff;
+    --btn-hi: #666;
+    --btn-lo: #000;
+  }
+
+  .retro-btn[data-variant='ghost'] {
+    --btn-face: #fff;
+    --btn-face-hover: #f4f4f2;
+    --btn-lo: var(--color-mist);
+  }
+
+  .retro-btn[data-size='sm'] {
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    font-size: 0.9375rem;
+  }
+
+  .retro-btn[data-size='icon'] {
+    width: 2.75rem;
+    padding: 0;
+  }
+
+  .retro-btn[data-block='true'] {
+    width: 100%;
+  }
+
+  .retro-btn[aria-disabled='true'],
+  .retro-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .retro-btn:not(:disabled):hover {
+      background: var(--btn-face-hover);
+    }
+  }
+
+  .retro-btn:not(:disabled):active {
+    box-shadow:
+      inset 2px 2px 0 var(--btn-lo),
+      inset -2px -2px 0 var(--btn-hi);
+    transition-duration: 40ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .retro-btn {
+      transition:
+        transform 140ms var(--ease-out-strong),
+        background-color 120ms ease,
+        box-shadow 120ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .retro-btn:not(:disabled):hover {
+        transform: translateY(-1px);
+      }
+    }
+    .retro-btn:not(:disabled):active {
+      transform: translateY(1px);
+    }
+  }
+
+  .on-dark .retro-btn {
+    border-color: #fff;
+  }
+
+  .on-dark .retro-btn[data-variant='primary'] {
+    --btn-face: #fff;
+    --btn-face-hover: #f2f2f2;
+    --btn-fg: var(--color-ink);
+    --btn-hi: #fff;
+    --btn-lo: var(--color-mist);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Window chrome                                                     */
+  /* ---------------------------------------------------------------- */
+  .win {
+    border: 2px solid var(--color-ink);
+    background: #fff;
+  }
+
+  .win-bar {
+    display: flex;
+    min-height: 1.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-family: var(--font-bit);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .win-dots {
+    display: flex;
+    gap: 3px;
+  }
+
+  .win-dots > span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1px solid #fff;
+  }
+
+  .win-dots > span:last-child {
+    background: #fff;
+  }
+
+  /* Product stage: flat beige floor under the cup */
+  .stage {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-sand);
+    border-block: 2px solid var(--color-ink);
+  }
+
+  .stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .stage img {
+      transition: transform 200ms steps(2, end);
+    }
+    .card:hover .stage img {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* Price tag */
+  .price {
+    font-family: var(--font-pixel);
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Hero                                                              */
+  /* ---------------------------------------------------------------- */
+  .hero-stage {
+    width: min(100%, 74rem, max(22rem, calc((100svh - 26rem) * 2.138)));
+    margin-inline: auto;
+  }
+
+  /*
+   * The title is sized to fit its column, whatever the language: --fit is the room the title
+   * has, --max-chars (set inline) is the longest line plus the cursor, 0.53em is the average
+   * glyph width of Pixelify Sans.
+   */
+  .hero-title {
+    --fit: 100cqi;
+    font-family: var(--font-pixel);
+    font-size: clamp(1.25rem, calc(var(--fit) / (var(--max-chars, 20) * 0.53)), 3.75rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+  }
+
+  /* Two columns (title beside copy): the copy column and the gap are not available. */
+  @container (min-width: 44rem) {
+    .hero-title {
+      --fit: calc(100cqi - 22.5rem);
+    }
+  }
+
+  @container (min-width: 56rem) {
+    .hero-title {
+      --fit: calc(100cqi - 28.5rem);
+    }
+  }
+
+  .type-line {
+    display: block;
+    width: fit-content;
+    white-space: nowrap;
+  }
+
+  /* Block cursor, like a terminal. Empty on purpose: it carries no text. */
+  .cursor {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.74em;
+    margin-left: 0.14em;
+    background: currentColor;
+  }
+
+  .led {
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    background: var(--color-signal);
+  }
+
+  .brew-cell {
+    width: 0.5rem;
+    height: 0.875rem;
+    border: 1px solid var(--color-ink);
+  }
+
+  .brew-cell[data-on='true'] {
+    background: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-art {
+      animation: rise-in 600ms var(--ease-out-strong) both;
+    }
+
+    .type-line {
+      animation: type calc(var(--chars) * 42ms) steps(var(--chars), start) var(--delay, 0ms) both;
+    }
+
+    .hero-rise {
+      animation: rise-in 520ms var(--ease-out-strong) var(--delay, 0ms) both;
+    }
+
+    .hero-title .cursor {
+      animation:
+        cursor-hide 1900ms steps(1, end) backwards,
+        blink 1060ms steps(1, end) 1900ms 5;
+    }
+
+    .led {
+      animation: blink 1060ms steps(1, end) 5;
+    }
+
+    .brew-cell[data-on='true'] {
+      animation: cell-on 60ms steps(1, end) calc(1500ms + var(--i) * 75ms) both;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes type {
+    from {
+      clip-path: inset(-0.25em 100% -0.25em 0);
+    }
+    to {
+      clip-path: inset(-0.25em -0.1em -0.25em 0);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes cursor-hide {
+    from,
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes cell-on {
+    from {
+      background-color: transparent;
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Scroll reveal and terminal                                        */
+  /* ---------------------------------------------------------------- */
+  [data-reveal] {
+    transition:
+      opacity 420ms var(--ease-out-strong) var(--reveal-delay, 0ms),
+      transform 420ms var(--ease-out-strong) var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal='hidden'] {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  [data-terminal='hidden'] .term-line {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-terminal='shown'] .term-line {
+      animation: type calc(var(--chars) * 30ms) steps(var(--chars), start) var(--delay, 0ms) both;
+    }
+
+    [data-terminal='shown'] .cursor {
+      animation: blink 1060ms steps(1, end) 3500ms 5;
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Dialogs: order drawer, mobile menu, demo notice                    */
+  /* ---------------------------------------------------------------- */
+  dialog.sheet,
+  dialog.menu-sheet,
+  dialog.notice {
+    padding: 0;
+    border: 2px solid var(--color-ink);
+    background: #fff;
+    color: var(--color-ink);
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
+  }
+
+  dialog.sheet {
+    inset: 0 0 0 auto;
+    width: min(28rem, 100vw);
+    height: 100dvh;
+    margin: 0;
+    border-width: 0 0 0 2px;
+  }
+
+  dialog.menu-sheet {
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+  }
+
+  dialog.notice {
+    width: min(26rem, calc(100vw - 2rem));
+    margin: auto;
+  }
+
+  dialog.sheet::backdrop,
+  dialog.notice::backdrop,
+  dialog.menu-sheet::backdrop {
+    background: rgb(41 41 41 / 0.45);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.sheet,
+    dialog.menu-sheet,
+    dialog.notice,
+    dialog.sheet::backdrop,
+    dialog.notice::backdrop {
+      transition:
+        transform 200ms ease-in,
+        opacity 200ms ease,
+        overlay 200ms allow-discrete,
+        display 200ms allow-discrete;
+    }
+
+    dialog.sheet {
+      transform: translateX(100%);
+    }
+
+    dialog.sheet[open] {
+      transform: none;
+      transition-duration: 340ms;
+      transition-timing-function: var(--ease-drawer);
+    }
+
+    dialog.menu-sheet,
+    dialog.notice {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    dialog.notice {
+      transform: scale(0.96);
+    }
+
+    dialog.menu-sheet[open],
+    dialog.notice[open] {
+      opacity: 1;
+      transform: none;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-out-strong);
+    }
+
+    dialog.sheet::backdrop,
+    dialog.notice::backdrop {
+      opacity: 0;
+    }
+
+    dialog.sheet[open]::backdrop,
+    dialog.notice[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      dialog.sheet[open] {
+        transform: translateX(100%);
+      }
+      dialog.menu-sheet[open] {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      dialog.notice[open] {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      dialog.sheet[open]::backdrop,
+      dialog.notice[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Small interactions                                                */
+  /* ---------------------------------------------------------------- */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 2px;
+    padding-bottom: 2px;
+    text-decoration: none;
+  }
+
+  .link-draw:focus-visible,
+  .link-draw[aria-current] {
+    background-size: 100% 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .link-draw {
+      transition: background-size 220ms var(--ease-out-strong);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .link-draw:hover {
+      background-size: 100% 2px;
+    }
+  }
+
+  /* Wraps a .link-draw label so the whole 44px row is the tap target. */
+  .tap-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+
+  .tap-link:focus-visible .link-draw {
+    background-size: 100% 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tap-link:hover .link-draw {
+      background-size: 100% 2px;
+    }
+  }
+
+  .bump {
+    display: inline-flex;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bump {
+      animation: bump 220ms var(--ease-out-strong);
+    }
+  }
+
+  @keyframes bump {
+    40% {
+      transform: scale(1.35);
+    }
+  }
+
+  .to-top {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 30;
+    transition:
+      opacity 180ms ease,
+      visibility 180ms;
+  }
+
+  .to-top[data-visible='false'] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .to-top {
+      transition:
+        opacity 180ms ease,
+        transform 220ms var(--ease-out-strong),
+        visibility 180ms;
+    }
+    .to-top[data-visible='false'] {
+      transform: translateY(8px);
+    }
+  }
+}

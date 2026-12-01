@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "scripts/social/apple-icon.html"
+        ],
+        "createdAt": "2026-12-01T04:29:08.385Z",
+        "reason": "Beige #F0E8D8 is a brand colour pinned in the user's written brief (palette list); the Apple touch icon uses it as the brand sand ground, not as a reflexive off-white."
+      }
+    ]
+  }
+}
