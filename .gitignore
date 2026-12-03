@@ -29,3 +29,4 @@ dist-ssr
 .taste-skill/
 .impeccable/review/
 .impeccable/mocks/
+*.json
