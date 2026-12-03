@@ -20,7 +20,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
   const closeMenu = useCallback(() => setMenuOpen(false), [])
 
   return (
-    <header id="top" className="sticky top-0 z-40 border-b border-line bg-white">
+    <header id="top" className="sticky top-0 z-40 border-b-[3px] border-ink bg-paper">
       <div className="wrap flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <Logo />
 
@@ -31,7 +31,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
                 <a
                   href={link.href}
                   aria-current={activeSection === link.href.slice(1) ? 'location' : undefined}
-                  className="link-draw text-[1.0625rem] font-medium"
+                  className="link-draw bit text-[0.9375rem]"
                 >
                   {t.nav[link.key]}
                 </a>
@@ -40,7 +40,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <LanguageSwitcher className="hidden lg:flex" />
           <RetroLink href="#menu" variant="primary" className="hidden lg:inline-flex">
             {t.nav.orderCoffee}
@@ -48,6 +48,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
           <RetroButton
             size="icon"
             className="relative"
+            data-cart-button
             onClick={onOpenCart}
             aria-label={t.nav.openOrder(itemCount)}
             aria-haspopup="dialog"
@@ -57,7 +58,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
               <span
                 key={itemCount}
                 aria-hidden="true"
-                className="bump absolute -top-2 -right-2 min-w-5 justify-center bg-ink px-1 py-0.5 font-bit text-[0.6875rem] leading-none text-white ring-2 ring-white"
+                className="bump absolute -top-3 -right-3 min-w-6 justify-center border-2 border-paper bg-ink px-1 py-1 font-pixel text-[0.5625rem] leading-none text-white"
               >
                 {itemCount}
               </span>

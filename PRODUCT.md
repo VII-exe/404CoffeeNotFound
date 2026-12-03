@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-<!-- Every fact below comes from the user's written brief. No interview round was run: the brief already answers users, purpose, stack, constraints and brand. Inferences are marked (inferred). -->
+<!-- Every fact below comes from the user's written brief and later messages. -->
 
 ## Platform
 
@@ -10,20 +10,20 @@ web
 
 ## Stack
 
-Vite, React, TypeScript, Tailwind CSS, Lucide React icons, Google Fonts via CDN. shadcn/ui only where a component clearly earns it. No Next.js, backend, database or authentication. Chosen by the user.
+Vite, React, TypeScript, Tailwind CSS, Lucide React icons, Lenis (smooth scrolling), Google Fonts via CDN. shadcn/ui only where a component clearly earns it. No Next.js, backend, database or authentication. Chosen by the user.
 
 ## Users
 
-- Primary: people judging a frontend portfolio (recruiters, hiring managers, clients) who open the page, scan it for craft, and try the cart and the keyboard (inferred).
+- Primary: people judging a frontend portfolio (recruiters, hiring managers, clients) who open the page, scan it for craft, and try the cart, the language switch and the keyboard.
 - In the fiction: developers, designers and students who want a quiet table, good coffee and a power outlet.
 
 ## Product Purpose
 
-404COFFEENOTFOUND is a fictional specialty café. The site is a single-page landing page built as a professional frontend portfolio piece. It must look like a real brand, work like a real page (menu, cart, navigation) and show clean engineering: semantic HTML, accessibility, SEO and performance.
+404COFFEENOTFOUND is a fictional specialty café. The site is a single-page landing page built as a professional frontend portfolio piece. It must look like a real brand, work like a real page (menu, cart, navigation, two languages) and show clean engineering: semantic HTML, accessibility, SEO and performance.
 
 ## Positioning
 
-The café is presented as a 404 error page that turns out to be a café: "Coffee not found. Please brew again." No other café can truthfully claim that joke as its identity.
+The café is presented as a 404 error page that turns out to be a café: "Coffee not found. Please brew again." The brand mark is a file icon holding a coffee mug.
 
 ## Operating Context
 
@@ -32,32 +32,33 @@ Single page with anchor navigation (Menu, About, Location). Static data, no chec
 ## Capabilities and Constraints
 
 - Sections: header, hero, coffee menu (Espresso, Cappuccino, Latte, Cold Brew), story, coffee for developers, space gallery, location and contact, footer.
+- Menu cards flip on hover to show a real photograph of the drink; the front shows a pixel-art illustration.
 - Cart: add, change quantity, remove, total, localStorage persistence, drawer, simulated order.
 - Fictional business. Address, hours, phone and email are demonstration values. Map and WhatsApp buttons must not point at real addresses or numbers.
-- No stock photography is bundled. Imagery is original pixel-art SVG (inferred, because downloading third-party media was not authorised).
+- The photographs are free-licence stand-ins from Wikimedia Commons, credited in the footer; they are meant to be replaced with the café's own.
 - Canonical URL, sitemap and Open Graph URLs are placeholders until a real domain exists.
 - Do not publish or run Git operations without the user's approval.
 
 ## Brand Commitments
 
 - Name: 404COFFEENOTFOUND. Concept line: "Coffee not found. Please brew again."
-- Palette (pinned by the user): white #FFFFFF, light gray #E5E5E5, mid gray #BDBDBD, beige #F0E8D8, soft black #292929, coffee brown #6F4E37, caramel #C47A45. Interface stays neutral; colour comes from cups and drinks. Brown is never the dominant colour.
-- Type (pinned): Pixelify Sans for logo and short titles, Outfit for text and UI, Silkscreen sparingly for status and codes.
-- Buttons look like old browser and OS controls: square, bevelled, pixel type on selected ones.
-- Pixel and retro-system details stay discreet, minimal and contemporary.
+- The logo supplied by the user (a document icon with a black mug and coffee beans, lavender steam) is the brand mark and sets the palette: black #000000, white #FFFFFF, lavender haze #D1D2DE, fog #E3E3E3, graphite #1F1F1F, page background #FCFCFC. The interface stays monochrome; colour appears only in the real photographs.
+- Type (pinned by the user): Press Start 2P (primary) and Silkscreen (secondary).
+- The user's mockup sets the first screen: a stacked "404 COFFEE NOT FOUND" headline in hard-shadowed pixel type, the three window controls (minimize, maximize, close) at the top right, and the logo.
+- Retro-OS details stay: hard offset shadows, bevel-free square buttons that press into their shadow, title-bar windows.
 
 ## Evidence on Hand
 
-Nothing real: no photographs, no customers, no reviews, no address. Nothing of that kind may be invented as fact. The café itself is declared fictional on the page.
+Nothing real: no customers, no reviews, no address. Nothing of that kind may be invented as fact. The café itself is declared fictional on the page.
 
 ## Product Principles
 
 - The 404 joke is the identity; it never costs clarity. A visitor must still find the menu, the hours and the order button at once.
-- Neutral interface, colourful cups. Colour is earned by the product.
-- Retro in the details (bevels, pixel type, cursor), contemporary in the layout (space, restraint, speed).
-- Everything works: keyboard, touch, reduced motion, persistence.
+- Monochrome interface, colourful drinks. Colour is earned by the product.
+- Retro in the details, contemporary in the layout.
+- Everything works: keyboard, touch, reduced motion, persistence, both languages.
 - Nothing is presented as real that is not real.
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA within scope: full keyboard use, visible focus, contrast, native elements first, modal focus management, Escape to close, live announcements for cart changes, `prefers-reduced-motion` respected.
+WCAG 2.2 AA within scope: full keyboard use, visible focus, contrast, native elements first, modal focus management, Escape to close, live announcements for cart changes, `prefers-reduced-motion` respected, correct `lang` per language.

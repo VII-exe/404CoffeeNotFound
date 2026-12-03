@@ -13,31 +13,30 @@ export function DeveloperSection() {
     <section
       id="developers"
       aria-labelledby="developers-title"
-      className="on-dark scroll-mt-16 bg-ink text-white"
+      className="on-dark scroll-mt-[4.5rem] bg-ink text-white"
     >
       <div className="wrap grid gap-12 py-20 sm:py-24 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-5">
-          <h2
-            id="developers-title"
-            className="font-pixel text-[1.625rem] font-semibold sm:text-4xl"
-          >
+          <h2 id="developers-title" className="h-display lg:text-[1.5rem] xl:text-[1.75rem]">
             {developers.title}
           </h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-white/80">{developers.text}</p>
-          <dl className="mt-8 grid gap-3 border-t border-white/25 pt-6">
+          <p className="mt-6 max-w-md text-[0.75rem] leading-loose text-white/85">
+            {developers.text}
+          </p>
+          <dl className="mt-9 grid gap-4 border-t-[3px] border-white/25 pt-6">
             {developers.perks.map((perk) => (
               <div key={perk.term} className="flex items-baseline justify-between gap-6">
-                <dt className="text-white/75">{perk.term}</dt>
-                <dd className="text-right font-pixel text-lg">{perk.detail}</dd>
+                <dt className="bit text-[0.9375rem] text-white/75">{perk.term}</dt>
+                <dd className="text-right text-[0.6875rem] leading-relaxed">{perk.detail}</dd>
               </div>
             ))}
           </dl>
         </div>
 
         <div ref={terminalRef} data-terminal={terminalState} className="lg:col-span-7">
-          <div className="border-2 border-white">
+          <div className="border-[3px] border-white bg-graphite shadow-[8px_6px_0_var(--color-haze-deep)]">
             <div
-              className="flex items-center justify-between gap-3 bg-white px-2 py-1 font-bit text-xs tracking-wider text-ink uppercase"
+              className="bit flex items-center justify-between gap-3 bg-white px-2 py-1 text-[0.8125rem] text-ink"
               aria-hidden="true"
             >
               <span>{developers.terminalTitle}</span>
@@ -47,7 +46,7 @@ export function DeveloperSection() {
                 <span className="size-2 border border-ink bg-ink" />
               </span>
             </div>
-            <div className="flex min-h-[22rem] flex-col gap-1.5 p-5 font-pixel text-[1.0625rem] leading-snug sm:p-7 sm:text-xl">
+            <div className="flex min-h-[22rem] flex-col gap-2 p-5 text-[0.6875rem] leading-snug sm:p-7 sm:text-[0.8125rem]">
               {developers.terminal.map((line, index) => {
                 const prefix = line.kind === 'status' ? 0 : 2
                 const chars = line.text.length + prefix
@@ -58,9 +57,9 @@ export function DeveloperSection() {
                     style={cssVars({ '--chars': chars, '--delay': `${index * STEP_MS}ms` })}
                     aria-hidden={line.kind === 'command' ? true : undefined}
                   >
-                    {line.kind === 'command' && <span className="text-caramel">$ </span>}
-                    {line.kind === 'output' && <span className="text-white/60">{'> '}</span>}
-                    <span className={line.kind === 'output' ? 'text-white' : 'text-white/70'}>
+                    {line.kind === 'command' && <span className="text-haze-deep">$ </span>}
+                    {line.kind === 'output' && <span className="text-haze-deep">{'> '}</span>}
+                    <span className={line.kind === 'output' ? 'text-white' : 'text-haze'}>
                       {line.text}
                     </span>
                   </p>
@@ -74,7 +73,7 @@ export function DeveloperSection() {
                 })}
                 aria-hidden="true"
               >
-                <span className="text-caramel">$ </span>
+                <span className="text-haze-deep">$ </span>
                 <span className="cursor text-white" />
               </p>
             </div>

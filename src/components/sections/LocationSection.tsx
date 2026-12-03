@@ -16,34 +16,41 @@ export function LocationSection() {
   const closeDialog = useCallback(() => setDialog(null), [])
 
   return (
-    <section id="location" aria-labelledby="location-title" className="scroll-mt-16 bg-sand">
+    <section
+      id="location"
+      aria-labelledby="location-title"
+      className="scroll-mt-[4.5rem] border-t-[3px] border-ink bg-fog"
+    >
       <div className="wrap grid gap-12 py-20 sm:py-24 lg:grid-cols-12 lg:gap-10">
-        <div className="flex flex-col gap-8 lg:col-span-5">
-          <h2 id="location-title" className="font-pixel text-[1.625rem] font-semibold sm:text-4xl">
+        <div className="flex flex-col gap-9 lg:col-span-5">
+          <h2 id="location-title" className="h-display">
             {location.title}
           </h2>
 
-          <address className="flex flex-col gap-1 text-xl leading-snug not-italic">
+          <address className="flex flex-col gap-2 text-[0.8125rem] leading-relaxed not-italic">
             {location.address.map((line) => (
               <span key={line}>{line}</span>
             ))}
           </address>
 
-          <table className="w-full max-w-md border-collapse text-base">
+          <table className="w-full max-w-md border-collapse">
             <caption className="sr-only">{location.hoursCaption}</caption>
             <tbody>
               {location.hours.map((row) => (
-                <tr key={row.days} className="border-b border-ink/25">
-                  <th scope="row" className="py-2.5 pr-4 text-left font-normal text-ink-soft">
+                <tr key={row.days} className="border-b-[3px] border-ink">
+                  <th
+                    scope="row"
+                    className="bit py-3 pr-4 text-left text-[0.9375rem] font-normal text-ink-soft"
+                  >
                     {row.days}
                   </th>
-                  <td className="py-2.5 text-right font-pixel text-lg tabular-nums">{row.hours}</td>
+                  <td className="py-3 text-right text-[0.6875rem] tabular-nums">{row.hours}</td>
                 </tr>
               ))}
             </tbody>
           </table>
 
-          <ul className="flex flex-col gap-3 text-base">
+          <ul className="flex flex-col gap-3 text-[0.6875rem]">
             <li className="flex items-center gap-3">
               <Mail size={20} aria-hidden="true" className="shrink-0" />
               <a href={`mailto:${site.email}`} className="tap-link">
@@ -56,7 +63,7 @@ export function LocationSection() {
             </li>
           </ul>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             {site.mapUrl ? (
               <RetroLink
                 href={site.mapUrl}
@@ -86,11 +93,11 @@ export function LocationSection() {
             )}
           </div>
 
-          <p className="text-sm text-ink-soft">{location.demoNote}</p>
+          <p className="bit text-[0.8125rem] text-ink-soft">{location.demoNote}</p>
         </div>
 
         <Reveal className="lg:col-span-7">
-          <figure className="win bg-white">
+          <figure className="win shadow-[8px_6px_0_var(--color-ink)]">
             <div className="win-bar" aria-hidden="true">
               <span>map.exe</span>
               <span className="win-dots">
@@ -106,7 +113,7 @@ export function LocationSection() {
               height={80}
               loading="lazy"
               decoding="async"
-              className="block w-full border-t-2 border-ink"
+              className="block w-full border-t-[3px] border-ink"
             />
           </figure>
         </Reveal>

@@ -1,42 +1,45 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T12:00:00.000Z",
+  "generatedAt": "2026-12-03T00:00:00.000Z",
   "title": "Design System: 404COFFEENOTFOUND",
   "extensions": {
     "colorMeta": {
-      "ink": { "role": "primary", "displayName": "Soft Black", "canonical": "#292929", "tonalRamp": ["#0f0f0f", "#1a1a1a", "#292929", "#4a4a4a", "#6b6b6b", "#8e8e8e", "#bdbdbd", "#e5e5e5"] },
-      "white": { "role": "neutral", "displayName": "White", "canonical": "#FFFFFF", "tonalRamp": ["#bdbdbd", "#d0d0d0", "#e0e0e0", "#ebebeb", "#f2f2f2", "#f7f7f7", "#fbfbfb", "#ffffff"] },
-      "line": { "role": "neutral", "displayName": "Light Gray", "canonical": "#e5e5e5", "tonalRamp": ["#8e8e8e", "#a5a5a5", "#bdbdbd", "#cfcfcf", "#dadada", "#e5e5e5", "#efefef", "#f7f7f7"] },
-      "mist": { "role": "neutral", "displayName": "Mid Gray", "canonical": "#bdbdbd", "tonalRamp": ["#4a4a4a", "#6b6b6b", "#8e8e8e", "#a5a5a5", "#bdbdbd", "#cfcfcf", "#e0e0e0", "#f0f0f0"] },
-      "sand": { "role": "neutral", "displayName": "Beige Stage", "canonical": "#f0e8d8", "tonalRamp": ["#a89a7c", "#c0b393", "#cdbf9f", "#e3d8c0", "#ece2cc", "#f0e8d8", "#f6f0e3", "#fbf6ee"] },
-      "vermilion": { "role": "secondary", "displayName": "Vermilion Mug", "canonical": "#e5482e", "tonalRamp": ["#5a150a", "#7e2111", "#b6331c", "#e5482e", "#ec7260", "#f5806a", "#f8a899", "#fcd5cc"] },
-      "cobalt": { "role": "secondary", "displayName": "Cobalt Cup", "canonical": "#7189f0", "tonalRamp": ["#1e2a66", "#2f419b", "#4f66d1", "#7189f0", "#8fa2f3", "#a9c8e8", "#d6e6f6", "#eef4fb"] },
-      "sage": { "role": "secondary", "displayName": "Sage Cup", "canonical": "#5c8a68", "tonalRamp": ["#1d3324", "#2f5139", "#44704f", "#5c8a68", "#8db596", "#a9c9b1", "#c3dec9", "#e4f0e7"] },
-      "butter": { "role": "secondary", "displayName": "Butter Cup", "canonical": "#f3c34f", "tonalRamp": ["#5e4710", "#8c6a17", "#c8992b", "#f3c34f", "#f6d176", "#fadf91", "#fcecb9", "#fef6dc"] },
-      "roast": { "role": "tertiary", "displayName": "Roast Brown", "canonical": "#6f4e37", "tonalRamp": ["#1f140d", "#46301f", "#5a3f2b", "#6f4e37", "#9a5a2e", "#c47a45", "#e2a870", "#f3d4b5"] }
+      "ink": { "role": "primary", "displayName": "Ink Black", "canonical": "#000000", "tonalRamp": ["#000000", "#121212", "#1f1f1f", "#3d3e4d", "#6b6c7d", "#9fa0b2", "#d1d2de", "#fcfcfc"] },
+      "haze": { "role": "secondary", "displayName": "Haze Lavender", "canonical": "#d1d2de", "tonalRamp": ["#3d3e4d", "#5b5c6e", "#7b7c8f", "#9fa0b2", "#b8b9c9", "#d1d2de", "#e3e3ee", "#f3f3f8"] },
+      "haze-deep": { "role": "secondary", "displayName": "Deep Haze", "canonical": "#9fa0b2", "tonalRamp": ["#2a2b36", "#3d3e4d", "#5b5c6e", "#7b7c8f", "#9fa0b2", "#b8b9c9", "#d1d2de", "#e8e8ef"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#fcfcfc", "tonalRamp": ["#1f1f1f", "#4a4a4a", "#777777", "#a3a3a3", "#c8c8c8", "#e3e3e3", "#f2f2f2", "#fcfcfc"] },
+      "white": { "role": "neutral", "displayName": "White", "canonical": "#ffffff", "tonalRamp": ["#1f1f1f", "#4a4a4a", "#777777", "#a3a3a3", "#c8c8c8", "#e3e3e3", "#f5f5f5", "#ffffff"] },
+      "fog": { "role": "neutral", "displayName": "Fog", "canonical": "#e3e3e3", "tonalRamp": ["#3a3a3a", "#5e5e5e", "#838383", "#a8a8a8", "#c4c4c4", "#e3e3e3", "#efefef", "#f8f8f8"] },
+      "graphite": { "role": "neutral", "displayName": "Graphite", "canonical": "#1f1f1f", "tonalRamp": ["#000000", "#0f0f0f", "#1f1f1f", "#333333", "#4d4d4d", "#6b6b6b", "#8f8f8f", "#bdbdbd"] },
+      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#3d3e4d", "tonalRamp": ["#14141a", "#24242e", "#3d3e4d", "#555666", "#6f7080", "#8b8c9c", "#abacba", "#cfcfd9"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Error Line", "purpose": "Hero title only, Pixelify Sans." },
-      "title": { "displayName": "Card Title", "purpose": "Menu card names and short titles, Pixelify Sans." },
-      "body": { "displayName": "Reading", "purpose": "All paragraphs, Outfit." },
-      "label": { "displayName": "System Label", "purpose": "Status lines and window title bars, Silkscreen uppercase." },
-      "button": { "displayName": "Control", "purpose": "Button labels, Pixelify Sans uppercase." }
+      "hero-title": { "displayName": "Hero Title", "purpose": "The 404 headline, typed in line by line and sized to its column; 0.3em tracking." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles with a haze text-shadow." },
+      "statement": { "displayName": "Statement", "purpose": "The long story statement." },
+      "title": { "displayName": "Title", "purpose": "Product names." },
+      "body": { "displayName": "Body", "purpose": "Prose at 2 line-height; prices use tabular numerals." },
+      "button": { "displayName": "Button", "purpose": "All actions, uppercase." },
+      "caption": { "displayName": "Caption", "purpose": "Silkscreen descriptions and subtitles in Ink Soft." },
+      "label": { "displayName": "Label", "purpose": "Silkscreen uppercase title bars and status lines." }
     },
     "shadows": [
-      { "name": "bevel-rest", "value": "inset 2px 2px 0 var(--btn-hi), inset -2px -2px 0 var(--btn-lo)", "purpose": "Raised bevel on every button." },
-      { "name": "bevel-pressed", "value": "inset 2px 2px 0 var(--btn-lo), inset -2px -2px 0 var(--btn-hi)", "purpose": "Inverted bevel on :active." },
-      { "name": "scrim", "value": "rgb(41 41 41 / 0.45)", "purpose": "Flat dialog backdrop; no blur." }
+      { "name": "button-rest", "value": "4px 3px 0 #000000", "purpose": "Button on its hard shadow (deep haze on primary and on dark surfaces)." },
+      { "name": "button-hover", "value": "6px 5px 0 #000000", "purpose": "Hover lifts the button 1px up-left." },
+      { "name": "button-active", "value": "0 0 0 #000000", "purpose": "Pressed: button translates 4px 3px into its shadow." },
+      { "name": "figure", "value": "8px 6px 0 #000000", "purpose": "Framed figures, the map window and notice dialog." },
+      { "name": "figure-haze", "value": "6px 5px 0 #9fa0b2", "purpose": "Gallery figures and the dark terminal use deep haze." },
+      { "name": "headline-pointer", "value": "calc(var(--sx) * 1em) calc(var(--sy) * 1em) 0 #000000", "purpose": "Hero text-shadow; --sx/--sy default 0.11/0.07 and follow the mouse." }
     ],
     "motion": [
-      { "name": "ease-out-strong", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Rise, reveal, button lift, notice and menu entry." },
-      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Order drawer slide, 340ms." },
-      { "name": "steps-type", "value": "steps(var(--chars), start) at 42ms per char (hero), 30ms (terminal)", "purpose": "Typewriter reveal with clip-path." },
-      { "name": "cursor-blink", "value": "1060ms steps(1, end)", "purpose": "Block cursor and LED blink, five cycles then rest." }
+      { "name": "ease-out-strong", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Button press, reveals, hero rise." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Order drawer slide-in, 340ms." },
+      { "name": "ease-flip", "value": "cubic-bezier(0.45, 0, 0.15, 1)", "purpose": "Card flip rotateY, 650ms." },
+      { "name": "steps", "value": "steps(n, end)", "purpose": "Typewriter, cursor blink, link underline, image hop." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "40rem" },
-      { "name": "lg", "value": "64rem" },
-      { "name": "hero-two-column", "value": "44rem (container query)" }
+      { "name": "lg", "value": "64rem" }
     ]
   },
   "components": [
@@ -44,80 +47,92 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Soft-black bevelled square for the main action.",
-      "html": "<button class=\"ds-btn ds-btn-primary\">Explore menu</button>",
-      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 20px; border:2px solid #292929; border-radius:0; font-family:'Pixelify Sans','Courier New',monospace; font-size:16px; font-weight:500; letter-spacing:0.06em; line-height:1; text-transform:uppercase; cursor:pointer; transition:background-color 120ms ease, transform 140ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-primary { background:#292929; color:#fff; box-shadow: inset 2px 2px 0 #666, inset -2px -2px 0 #000; } .ds-btn-primary:hover { background:#3a3a3a; transform:translateY(-1px); } .ds-btn-primary:active { transform:translateY(1px); box-shadow: inset 2px 2px 0 #000, inset -2px -2px 0 #666; } .ds-btn:focus-visible { outline:3px solid #292929; outline-offset:3px; }"
+      "description": "Ink slab with a deep-haze hard shadow; presses into it.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">ADD</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.75rem 1.125rem;border:3px solid #000;border-radius:0;font-family:'Press Start 2P','Courier New',monospace;font-size:.625rem;line-height:1.5;text-transform:uppercase;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),box-shadow 140ms cubic-bezier(.23,1,.32,1),background-color 120ms ease} .ds-btn-primary{background:#000;color:#fff;box-shadow:4px 3px 0 #9fa0b2} .ds-btn-primary:hover{background:#1f1f1f;transform:translate(-1px,-1px);box-shadow:6px 5px 0 #9fa0b2} .ds-btn-primary:active{transform:translate(4px,3px);box-shadow:0 0 0 #9fa0b2;transition-duration:40ms} .ds-btn:focus-visible{outline:3px solid #000;outline-offset:4px}"
     },
     {
-      "name": "Default Button",
+      "name": "Secondary Button",
       "kind": "button",
-      "refersTo": "button-default",
-      "description": "Light-gray bevelled square for secondary actions.",
-      "html": "<button class=\"ds-btn ds-btn-default\">Find our coffee</button>",
-      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 20px; border:2px solid #292929; border-radius:0; font-family:'Pixelify Sans','Courier New',monospace; font-size:16px; font-weight:500; letter-spacing:0.06em; line-height:1; text-transform:uppercase; cursor:pointer; transition:background-color 120ms ease, transform 140ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-default { background:#e5e5e5; color:#292929; box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #8e8e8e; } .ds-btn-default:hover { background:#efefef; transform:translateY(-1px); } .ds-btn-default:active { transform:translateY(1px); box-shadow: inset 2px 2px 0 #8e8e8e, inset -2px -2px 0 #fff; } .ds-btn:focus-visible { outline:3px solid #292929; outline-offset:3px; }"
+      "refersTo": "button-secondary",
+      "description": "White slab with an ink hard shadow, the default action.",
+      "html": "<button class=\"ds-btn2\">ORDER</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.75rem 1.125rem;border:3px solid #000;border-radius:0;background:#fff;color:#000;box-shadow:4px 3px 0 #000;font-family:'Press Start 2P','Courier New',monospace;font-size:.625rem;text-transform:uppercase;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),box-shadow 140ms cubic-bezier(.23,1,.32,1),background-color 120ms ease} .ds-btn2:hover{background:#d1d2de;transform:translate(-1px,-1px);box-shadow:6px 5px 0 #000} .ds-btn2:active{transform:translate(4px,3px);box-shadow:0 0 0 #000;transition-duration:40ms} .ds-btn2:focus-visible{outline:3px solid #000;outline-offset:4px}"
     },
     {
-      "name": "Menu Window Card",
-      "kind": "card",
+      "name": "Window with Title Bar",
+      "kind": "custom",
       "refersTo": "window",
-      "description": "Title-bar window holding a drink on its beige stage, name, price and add button.",
-      "html": "<article class=\"ds-win\"><div class=\"ds-win-bar\"><span>latte.bmp</span><span class=\"ds-dots\"><i></i><i></i><i></i></span></div><div class=\"ds-stage\"></div><div class=\"ds-body\"><div class=\"ds-row\"><h3>Latte</h3><span class=\"ds-price\">R$ 14,00</span></div><p>Steamed milk over a double shot.</p></div></article>",
-      "css": ".ds-win { border:2px solid #292929; background:#fff; max-width:260px; } .ds-win-bar { display:flex; justify-content:space-between; align-items:center; min-height:28px; padding:4px 8px; background:#292929; color:#fff; font-family:Silkscreen,'Pixelify Sans',monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; } .ds-dots { display:flex; gap:3px; } .ds-dots i { width:8px; height:8px; border:1px solid #fff; } .ds-dots i:last-child { background:#fff; } .ds-stage { height:120px; background:#f0e8d8; border-block:2px solid #292929; } .ds-body { padding:12px; font-family:Outfit,system-ui,sans-serif; color:#4a4a4a; } .ds-row { display:flex; justify-content:space-between; align-items:baseline; } .ds-row h3 { margin:0; font-family:'Pixelify Sans',monospace; font-size:24px; font-weight:600; color:#292929; } .ds-price { font-family:'Pixelify Sans',monospace; font-size:18px; font-weight:600; color:#292929; } .ds-body p { margin:8px 0 0; font-size:15px; }"
+      "description": "3px ink frame, ink title bar in Silkscreen caps, hard shadow.",
+      "html": "<div class=\"ds-win\"><div class=\"ds-win-bar\"><span>menu.brew</span><span class=\"ds-dots\"><i></i><i></i><i></i></span></div><p class=\"ds-win-body\">Espresso, as black as the border.</p></div>",
+      "css": ".ds-win{border:3px solid #000;background:#fff;box-shadow:8px 6px 0 #000;max-width:20rem} .ds-win-bar{display:flex;justify-content:space-between;align-items:center;min-height:1.875rem;padding:.25rem .5rem;background:#000;color:#fff;font-family:Silkscreen,'Press Start 2P',monospace;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase} .ds-dots{display:flex;gap:3px} .ds-dots i{width:.5rem;height:.5rem;border:1px solid #fff} .ds-dots i:last-child{background:#fff} .ds-win-body{margin:0;padding:1rem;font-family:'Press Start 2P','Courier New',monospace;font-size:.75rem;line-height:2}"
     },
     {
-      "name": "Status Bar",
+      "name": "Window Control",
       "kind": "custom",
-      "refersTo": "window-bar",
-      "description": "Silkscreen status line with LED, ruled in ink; opens the hero.",
-      "html": "<p class=\"ds-status\"><span class=\"ds-led\"></span>System status: coffee not found</p>",
-      "css": ".ds-status { display:flex; align-items:center; gap:10px; margin:0; padding-bottom:12px; border-bottom:2px solid #292929; font-family:Silkscreen,'Pixelify Sans',monospace; font-size:14px; letter-spacing:0.05em; text-transform:uppercase; color:#292929; } .ds-led { width:10px; height:10px; background:#e5482e; }"
+      "refersTo": "window-control",
+      "description": "White tile with a pixel glyph that inverts to white on ink when hovered or pressed.",
+      "html": "<button class=\"ds-ctrl\" aria-label=\"Close\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 7 7\" shape-rendering=\"crispEdges\"><path d=\"M0 0h2v1h1v1h1V1h1V0h2v2H6v1H5v1h1v1h1v2H5V6H4V5H3v1H2v1H0V5h1V4h1V3H1V2H0z\" fill=\"currentColor\"/></svg></button>",
+      "css": ".ds-ctrl{display:grid;place-items:center;width:3.5rem;height:3.0625rem;padding:0;border:0;background:#fff;color:#000;cursor:pointer} .ds-ctrl:hover,.ds-ctrl:active{background:#000;color:#fff} .ds-ctrl:active{transform:translate(2px,2px)} .ds-ctrl:focus-visible{outline:3px solid #000;outline-offset:4px}"
     },
     {
-      "name": "Brew Bar",
-      "kind": "custom",
-      "refersTo": "window-bar",
-      "description": "20 square cells, 15 filled, stalled by design.",
-      "html": "<div class=\"ds-brew\"><span>Brewing...</span><span class=\"ds-cells\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></span></div>",
-      "css": ".ds-brew { display:flex; align-items:center; gap:12px; padding-top:12px; border-top:2px solid #292929; font-family:Silkscreen,monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; } .ds-cells { display:flex; gap:3px; } .ds-cells i { width:8px; height:14px; border:1px solid #292929; } .ds-cells i.on { background:#292929; }"
+      "name": "Flip Card (front face)",
+      "kind": "card",
+      "refersTo": "card-stage",
+      "description": "Window with a fog stage, haze dither and a button; the back face shows a photograph.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-bar\"><span>latte.brew</span></div><div class=\"ds-stage\"></div><div class=\"ds-card-body\"><div class=\"ds-card-row\"><h3>LATTE</h3><p>R$ 14</p></div><p class=\"ds-cap\">Milk, one shot, soft foam.</p></div></div>",
+      "css": ".ds-card{border:3px solid #000;background:#fff;max-width:16rem} .ds-card-bar{padding:.25rem .5rem;background:#000;color:#fff;font-family:Silkscreen,'Press Start 2P',monospace;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase} .ds-stage{position:relative;aspect-ratio:1;background:#e3e3e3;border-block:3px solid #000;overflow:hidden} .ds-stage::before{content:'';position:absolute;inset:auto 0 0 0;height:28%;background-image:conic-gradient(#d1d2de 25%,transparent 0 50%,#d1d2de 0 75%,transparent 0);background-size:8px 8px} .ds-card-body{padding:.75rem} .ds-card-row{display:flex;justify-content:space-between;align-items:baseline;font-family:'Press Start 2P','Courier New',monospace;font-size:.8125rem} .ds-card-row h3,.ds-card-row p{margin:0;font-size:inherit;font-weight:400} .ds-cap{margin:.5rem 0 0;font-family:Silkscreen,'Press Start 2P',monospace;font-size:.9375rem;line-height:1.375;color:#3d3e4d}"
     },
     {
-      "name": "Dither Divider",
+      "name": "Terminal Block",
       "kind": "custom",
-      "refersTo": "window-bar",
-      "description": "4px checkerboard strip used between sections.",
+      "refersTo": "terminal",
+      "description": "Graphite window with white edge, deep-haze hard shadow and a block cursor.",
+      "html": "<div class=\"ds-term\"><p>&gt; brew --404</p><p>cup not found<span class=\"ds-cursor\"></span></p></div>",
+      "css": ".ds-term{border:3px solid #fff;background:#1f1f1f;color:#fff;box-shadow:8px 6px 0 #9fa0b2;padding:1rem;max-width:20rem;font-family:'Press Start 2P','Courier New',monospace;font-size:.75rem;line-height:2} .ds-term p{margin:0} .ds-cursor{display:inline-block;width:.5em;height:.9em;margin-left:.2em;background:currentColor;vertical-align:-.1em}"
+    },
+    {
+      "name": "Dither Rule",
+      "kind": "custom",
+      "refersTo": "pixel-rule",
+      "description": "4px checkerboard divider between bands.",
       "html": "<div class=\"ds-rule\"></div>",
-      "css": ".ds-rule { height:4px; background-image:conic-gradient(#292929 25%, transparent 0 50%, #292929 0 75%, transparent 0); background-size:4px 4px; }"
+      "css": ".ds-rule{height:4px;background-image:conic-gradient(#000 25%,transparent 0 50%,#000 0 75%,transparent 0);background-size:4px 4px}"
     }
   ],
   "narrative": {
-    "northStar": "The Error Page That Serves Coffee",
-    "overview": "The page is a 404 screen from an old operating system that turns out to be a cafe. The chrome is strictly neutral (white, light gray, beige, soft black) and borrowed from early OS dialogs: square bevelled controls, title-bar windows, a dither strip for dividers, a block cursor. Colour is withheld from the interface and spent only on the cups and drinks, which sit on flat beige or tinted stages inside pixel-art SVGs. The joke is played straight: status LED, system-status line, a stalled brew bar.\n\nDensity is calm. Pixel detail is discreet and contemporary rather than nostalgic cosplay: one window metaphor, one button anatomy, one divider. Motion is authored once (the hero typewriter, rise and brew bar) plus a terminal typing moment, and everything is gated by prefers-reduced-motion.",
+    "northStar": "The Operating System That Lost the Page",
+    "overview": "A 404 error page that turns out to be a specialty cafe, performed as a retro operating system. Everything on screen is a window, a title bar, a button on a hard shadow, or a terminal line. The interface speaks only in the palette of the supplied logo: pure black, pure white and a lavender-grey haze. Colour is never part of the chrome; it appears only inside the real photographs on the back of each product card.\n\nDensity is airy and structural. Type is pixel type from end to end, set large and loose on a near-white page, separated by 3px black borders and a dithered checker rule. Depth is never soft: every raised thing carries a hard offset shadow with zero blur, and the headline's own shadow follows the pointer like a lamp over a desk. Interaction feels mechanical, with buttons that drop into their shadows and window controls that invert.",
     "keyCharacteristics": [
-      "Neutral chrome, colour only inside illustrations.",
-      "Zero border radius everywhere; 2px ink borders define every object.",
-      "Bevels are inset 2px highlight and shade, never blurred shadows.",
-      "Windows (title bar plus body) only where the thing is a document.",
-      "Pixel-art SVGs generated by script on one grid, crisp edges, no gradients."
+      "Monochrome from the logo: black, white, haze, fog, graphite, nothing else in the interface.",
+      "Pixel type everywhere: Press Start 2P for reading, Silkscreen for labels, title bars and captions.",
+      "Square, 3px black borders and zero-blur offset shadows only.",
+      "Real photographs carry all of the colour, hidden on the back face of flip cards.",
+      "Motion is stepped and mechanical, and every bit of it is gated by prefers-reduced-motion."
     ],
     "rules": [
-      { "name": "The Colour-In-The-Cup Rule", "body": "Hue appears only in cups, drinks and their stages. Buttons, borders, text and windows stay neutral.", "section": "colors" },
-      { "name": "The Brown Is Never The Ground Rule", "body": "Roast and caramel are liquid colours; they never fill a section or surface.", "section": "colors" },
-      { "name": "The Pixel-For-Short Rule", "body": "Pixel faces carry labels and short titles; paragraphs are always Outfit.", "section": "typography" },
-      { "name": "The No-Soft-Shadow Rule", "body": "No blurred or offset drop shadows. Depth is a bevel or a border.", "section": "elevation" }
+      { "name": "The Logo-Only Rule", "body": "Every interface colour is one of the eight values above. A ninth colour is a defect, not an accent.", "section": "colors" },
+      { "name": "The Colour-Lives-In-Photographs Rule", "body": "Hue exists only inside the four real photographs on the card backs. Chrome, illustration and type stay achromatic; the pixel-art SVGs are mapped to the logo palette too.", "section": "colors" },
+      { "name": "The Pixel-Type-Everywhere Rule", "body": "No other family ever appears: no serif, no system sans, no icon font. Headlines, body and buttons are Press Start 2P; labels, title bars and captions are Silkscreen.", "section": "typography" },
+      { "name": "The Fit-The-Column Rule", "body": "The title is sized so that each line fits its column in either language; its per-line --chars count also sets the typewriter step count.", "section": "typography" },
+      { "name": "The Hard-Shadow-Only Rule", "body": "Shadows have zero blur and a down-right offset. A soft or blurred shadow is wrong in this world.", "section": "elevation" },
+      { "name": "The Pointer-Lamp Rule", "body": "Only the hero's headline and logo shadows move with the pointer, mouse only, and never under reduced motion.", "section": "elevation" },
+      { "name": "The Press-Into-Shadow Rule", "body": "Every raised control sits on a hard shadow and presses into it; nothing floats.", "section": "components" },
+      { "name": "The Stepped-Motion Rule", "body": "Motion uses steps() for typing, cursor, link underline and image hops. Eased curves are limited to short UI transitions, and all of it sits under prefers-reduced-motion: no-preference. Lenis smooth scrolling is off under reduced motion.", "section": "components" }
     ],
     "dos": [
-      "Do keep chrome in white, grays, beige and soft black; put hue only in cup and drink art.",
-      "Do build every control from the bevel anatomy: 2px ink border, inset 2px highlight and shade, radius 0.",
-      "Do frame documents (menu card, terminal, drawer, notice, map) as title-bar windows.",
-      "Do generate illustrations with scripts/art on one pixel grid with crisp edges.",
-      "Do gate every animation with prefers-reduced-motion: no-preference and keep the page fully legible without it.",
-      "Do keep tap targets at 44px minimum and the 3px focus outline."
+      "Do draw every interface surface from the eight logo values, using ink for edges and text.",
+      "Do keep every corner square and every border 3px.",
+      "Do give raised elements a zero-blur offset shadow in ink or deep haze, and let them press into it on :active.",
+      "Do set reading text in Press Start 2P and labels, title bars and captions in Silkscreen.",
+      "Do show real photographs only on card backs and figures, and pair every motion with a prefers-reduced-motion fallback.",
+      "Do use native <dialog> for overlays and mark hidden flip faces inert."
     ],
     "donts": [
-      "Don't add rounded corners, blurred shadows or gradients to the interface or the art.",
-      "Don't use brown as a surface colour or add an accent hue to buttons and text.",
-      "Don't set paragraphs in a pixel face.",
-      "Don't add decorative motion beyond the hero and terminal moments."
+      "Don't introduce a hue, gradient, blur, glow, rounded corner or soft shadow.",
+      "Don't use a serif, a system sans, or an icon font for text.",
+      "Don't colour the chrome or the pixel-art illustrations; colour belongs to photographs.",
+      "Don't animate anything outside prefers-reduced-motion: no-preference."
     ]
   }
 }

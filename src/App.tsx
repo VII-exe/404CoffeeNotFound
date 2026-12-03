@@ -12,6 +12,8 @@ import { CartAnnouncer } from '@/components/ui/CartAnnouncer'
 import { CartDrawer } from '@/components/ui/CartDrawer'
 import { CartProvider } from '@/context/CartProvider'
 import { useI18n } from '@/hooks/useI18n'
+import { usePixelClicks } from '@/hooks/usePixelClicks'
+import { useSmoothScroll } from '@/hooks/useSmoothScroll'
 import { I18nProvider } from '@/i18n/I18nProvider'
 
 function Page() {
@@ -19,12 +21,15 @@ function Page() {
   const [cartOpen, setCartOpen] = useState(false)
   const openCart = useCallback(() => setCartOpen(true), [])
   const closeCart = useCallback(() => setCartOpen(false), [])
+  useSmoothScroll()
+  usePixelClicks()
 
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:font-pixel focus:text-white focus:outline-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-ink focus:px-4 focus:py-3 focus:font-pixel focus:text-[0.625rem] focus:text-white focus:outline-white"
       >
         {t.skipLink}
       </a>

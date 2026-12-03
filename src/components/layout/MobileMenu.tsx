@@ -18,8 +18,8 @@ export function MobileMenu({ id, open, onClose }: MobileMenuProps) {
 
   return (
     <dialog ref={ref} id={id} className="menu-sheet" aria-label={t.nav.siteMenu}>
-      <div className="flex h-full flex-col bg-white">
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
+      <div className="flex h-full flex-col bg-paper">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b-[3px] border-ink px-4">
           <Logo />
           <RetroButton size="icon" onClick={close} aria-label={t.nav.closeMenu} autoFocus>
             <X size={22} aria-hidden="true" />
@@ -29,12 +29,8 @@ export function MobileMenu({ id, open, onClose }: MobileMenuProps) {
         <nav aria-label={t.nav.mobileLabel} className="flex-1 overflow-y-auto px-4 pt-4">
           <ul>
             {navLinks.map((link) => (
-              <li key={link.href} className="border-b border-line">
-                <a
-                  href={link.href}
-                  onClick={close}
-                  className="block py-5 font-pixel text-4xl font-semibold"
-                >
+              <li key={link.href} className="border-b-[3px] border-ink">
+                <a href={link.href} onClick={close} className="block py-6 font-pixel text-xl">
                   {t.nav[link.key]}
                 </a>
               </li>
@@ -42,14 +38,12 @@ export function MobileMenu({ id, open, onClose }: MobileMenuProps) {
           </ul>
         </nav>
 
-        <div className="flex shrink-0 flex-col gap-4 border-t-2 border-ink bg-sand p-4">
+        <div className="flex shrink-0 flex-col gap-5 border-t-[3px] border-ink bg-haze p-4">
           <LanguageSwitcher />
           <RetroLink href="#menu" variant="primary" block onClick={close}>
             {t.nav.orderCoffee}
           </RetroLink>
-          <p className="font-bit text-xs tracking-wider text-ink-soft uppercase">
-            {t.nav.systemStatus}
-          </p>
+          <p className="bit text-[0.8125rem] text-ink-soft">{t.nav.systemStatus}</p>
         </div>
       </div>
     </dialog>

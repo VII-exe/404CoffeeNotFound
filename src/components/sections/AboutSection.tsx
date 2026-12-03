@@ -7,12 +7,13 @@ export function AboutSection() {
   const { about } = t
 
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-16 bg-sand">
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className="scroll-mt-[4.5rem] border-y-[3px] border-ink bg-haze"
+    >
       <div className="wrap py-20 sm:py-28">
-        <h2
-          id="about-title"
-          className="font-pixel text-[1.625rem] leading-[1.1] font-semibold sm:text-4xl"
-        >
+        <h2 id="about-title" className="h-statement">
           {about.lines.map((line) => (
             <span key={line} className="block">
               {line}
@@ -20,9 +21,9 @@ export function AboutSection() {
           ))}
         </h2>
 
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-end">
+        <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
-            <figure className="border-2 border-ink bg-white">
+            <figure className="border-[3px] border-ink bg-white shadow-[8px_6px_0_var(--color-ink)]">
               <img
                 src={storefront}
                 alt={about.storefrontAlt}
@@ -35,7 +36,7 @@ export function AboutSection() {
             </figure>
           </Reveal>
 
-          <div className="flex max-w-xl flex-col gap-5 text-lg leading-relaxed lg:col-span-4 lg:col-start-9">
+          <div className="flex max-w-xl flex-col gap-6 text-[0.75rem] leading-loose lg:col-span-4 lg:col-start-9">
             <p>{about.paragraphs[0]}</p>
             <p className="text-ink-soft">{about.paragraphs[1]}</p>
           </div>

@@ -3,7 +3,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { faviconSVG, heroSVG } from './art/hero.mjs'
 import { cappuccinoSVG, coldBrewSVG, espressoSVG, latteSVG } from './art/products.mjs'
 import {
   brewingSVG,
@@ -13,13 +12,13 @@ import {
   meetingSVG,
   workTablesSVG,
 } from './art/scenes.mjs'
+import { bean, firework, frost, mascotIdle, mascotWalk, spark, steam } from './art/sprites.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const out = join(root, 'src', 'assets', 'images')
 mkdirSync(out, { recursive: true })
 
 const files = {
-  '404coffeenotfound-hero-404-mug.svg': heroSVG(),
   '404coffeenotfound-espresso.svg': espressoSVG(),
   '404coffeenotfound-cappuccino.svg': cappuccinoSVG(),
   '404coffeenotfound-latte.svg': latteSVG(),
@@ -37,5 +36,19 @@ for (const [name, svg] of Object.entries(files)) {
   console.log(`${name}  ${(svg.length / 1024).toFixed(1)} kB`)
 }
 
-writeFileSync(join(root, 'public', 'favicon.svg'), faviconSVG())
-console.log('favicon.svg  (public)')
+// Sprite sheets (frames side by side) for the CSS animations
+const spritesOut = join(root, 'src', 'assets', 'sprites')
+mkdirSync(spritesOut, { recursive: true })
+const sprites = {
+  'mascot-walk.svg': mascotWalk(),
+  'mascot-idle.svg': mascotIdle(),
+  'steam.svg': steam(),
+  'frost.svg': frost(),
+  'bean.svg': bean(),
+  'spark.svg': spark(),
+  'firework.svg': firework(),
+}
+for (const [name, svg] of Object.entries(sprites)) {
+  writeFileSync(join(spritesOut, name), svg)
+  console.log(`sprites/${name}  ${(svg.length / 1024).toFixed(1)} kB`)
+}

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Pixelify+Sans:wght@500;600&family=Silkscreen&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -15,91 +15,77 @@
       body {
         width: 1200px;
         height: 630px;
-        background: #fff;
-        color: #292929;
+        background: #fcfcfc;
+        color: #000;
         overflow: hidden;
       }
       body {
-        padding: 44px 64px 40px;
+        padding: 48px 64px;
         display: flex;
         flex-direction: column;
-        font-family: 'Outfit', sans-serif;
+        justify-content: space-between;
       }
       .bar {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding-bottom: 16px;
-        border-bottom: 3px solid #292929;
-      }
-      .logo {
-        font-family: 'Pixelify Sans', monospace;
-        font-weight: 600;
-        font-size: 30px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .logo img {
-        width: 34px;
-        height: 34px;
-      }
-      .status {
         font-family: 'Silkscreen', monospace;
-        font-size: 15px;
-        letter-spacing: 0.08em;
+        font-size: 20px;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        display: flex;
-        align-items: center;
-        gap: 12px;
       }
-      .status i {
-        width: 14px;
-        height: 14px;
-        background: #e5482e;
-        display: block;
+      .bar i {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        background: #000;
+        margin-right: 14px;
       }
-      .art {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 0;
-      }
-      .art img {
-        height: 100%;
-        max-height: 330px;
-        width: auto;
-      }
-      .line {
-        font-family: 'Pixelify Sans', monospace;
-        font-weight: 600;
-        font-size: 38px;
-        border-top: 3px solid #292929;
-        padding-top: 18px;
+      .main {
         display: flex;
         justify-content: space-between;
-        align-items: baseline;
-        white-space: nowrap;
+        align-items: center;
       }
-      .line span:last-child {
-        font-family: 'Outfit', sans-serif;
+      h1 {
+        font-family: 'Press Start 2P', monospace;
         font-weight: 400;
+        font-size: 78px;
+        line-height: 1.22;
+        letter-spacing: 0.3em;
+        text-shadow: 8px 5px 0 #000;
+      }
+      h1 span {
+        display: block;
+      }
+      h1 span:first-child {
+        margin-bottom: 18px;
+      }
+      .logo {
+        width: 252px;
+        margin-right: 24px;
+        filter: drop-shadow(6px 3px 0 #000);
+      }
+      .logo img {
+        display: block;
+        width: 100%;
+      }
+      .foot {
+        font-family: 'Press Start 2P', monospace;
         font-size: 22px;
-        color: #5c5c5c;
+        line-height: 1.6;
+        border-top: 5px solid #000;
+        padding-top: 18px;
       }
     </style>
   </head>
   <body>
     <div class="bar">
-      <div class="logo"><img src="../../public/favicon.svg" alt="" />404COFFEENOTFOUND</div>
-      <div class="status"><i></i>Status do sistema: café não encontrado</div>
+      <span><i></i>Status do sistema: café não encontrado</span><span>404coffeenotfound</span>
     </div>
-    <div class="art">
-      <img src="../../src/assets/images/404coffeenotfound-hero-404-mug.svg" alt="" />
+    <div class="main">
+      <h1><span>404</span><span>COFFEE</span><span>NOT</span><span>FOUND</span></h1>
+      <div class="logo"><img src="../../src/assets/brand/404coffeenotfound-logo.svg" alt="" /></div>
     </div>
-    <div class="line">
-      <span>Café não encontrado. Por favor, passe outro.</span><span>Café especial</span>
-    </div>
+    <div class="foot">Café não encontrado. Por favor, passe outro.</div>
   </body>
 </html>

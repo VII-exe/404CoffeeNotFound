@@ -1,14 +1,14 @@
 import { C, Canvas, toSVG } from './canvas.mjs'
-import { drawCup, drawHeart, drawLeaf, steamLayer } from './cup.mjs'
+import { drawCup, drawHeart, drawLeaf } from './cup.mjs'
 
 const S = 56
 
-function wrap(title, base, steam) {
+function wrap(title, base) {
   return toSVG({
     width: S,
     height: S,
     title,
-    layers: [{ canvas: base }, { canvas: steam }],
+    layers: [{ canvas: base }],
   })
 }
 
@@ -32,17 +32,7 @@ export function espressoSVG() {
   // spoon
   cv.rect(40, 46, 8, 1, C.g4)
   cv.rect(48, 45, 2, 3, C.g4)
-  const steam = steamLayer(
-    S,
-    S,
-    [
-      { x: 24, phase: 0.4 },
-      { x: 31, phase: 2.2 },
-    ],
-    8,
-    14,
-  )
-  return wrap('Espresso in a cobalt cup on a white saucer', cv, steam)
+  return wrap('Espresso in a cobalt cup on a white saucer', cv)
 }
 
 export function cappuccinoSVG() {
@@ -61,17 +51,7 @@ export function cappuccinoSVG() {
     saucer: { ...saucerWhite, extra: 7, ry: 3.5, lift: 1 },
   })
   drawHeart(cv, 27.5, 29.5, C.caramel)
-  const steam = steamLayer(
-    S,
-    S,
-    [
-      { x: 22, phase: 1.1 },
-      { x: 31, phase: 2.8 },
-    ],
-    6,
-    15,
-  )
-  return wrap('Cappuccino with a heart in the foam, in a butter-yellow cup', cv, steam)
+  return wrap('Cappuccino with a heart in the foam, in a butter-yellow cup', cv)
 }
 
 export function latteSVG() {
@@ -84,22 +64,12 @@ export function latteSVG() {
     h: 37,
     ry: 5,
     baseCurve: 5,
-    body: { base: C.sage, light: C.sageL, dark: C.sageD, rim: C.sageL },
+    body: { base: C.vermilion, light: C.vermL, dark: C.vermD, rim: C.vermL },
     liquid: { edge: C.cream, base: C.caramelL, shine: C.white },
-    handle: { dx: 3, dy: 14, rx: 8, ry: 9, thick: 3, color: C.sage, dark: C.sageD },
+    handle: { dx: 3, dy: 14, rx: 8, ry: 9, thick: 3, color: C.vermilion, dark: C.vermD },
   })
   drawLeaf(cv, 28, 20.5, C.caramel)
-  const steam = steamLayer(
-    S,
-    S,
-    [
-      { x: 22, phase: 0.2 },
-      { x: 31, phase: 2.0 },
-    ],
-    0,
-    12,
-  )
-  return wrap('Latte with leaf art in a tall sage-green mug', cv, steam)
+  return wrap('Latte with leaf art in a tall black mug', cv)
 }
 
 export function coldBrewSVG() {
@@ -149,19 +119,5 @@ export function coldBrewSVG() {
     [23, 43],
     [33, 44],
   ].forEach(([x, y]) => cv.set(x, y, C.white))
-  const steam = new Canvas(S, S)
-  // cold drink: little frost sparkles instead of steam
-  ;[
-    [12, 16],
-    [44, 20],
-    [10, 30],
-    [46, 38],
-  ].forEach(([x, y]) => {
-    steam.set(x, y, C.sky)
-    steam.set(x - 1, y, C.skyL)
-    steam.set(x + 1, y, C.skyL)
-    steam.set(x, y - 1, C.skyL)
-    steam.set(x, y + 1, C.skyL)
-  })
-  return wrap('Cold brew over ice in a tall glass with a red straw', cv, steam)
+  return wrap('Cold brew over ice in a tall glass with a red straw', cv)
 }

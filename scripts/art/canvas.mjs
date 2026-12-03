@@ -2,7 +2,7 @@
 // Every illustration in the project is drawn with this file, so the grid,
 // palette and rendering rules stay identical across the whole brand.
 
-export const C = {
+const RAW = {
   ink: '#292929',
   ink2: '#3f3f3f',
   white: '#FFFFFF',
@@ -37,6 +37,34 @@ export const C = {
   skyL: '#D6E6F6',
   skyD: '#7BA3CC',
 }
+
+// The brand is the logo: black, white and a lavender-grey haze. Coloured objects (cups, chairs,
+// bags) become the logo's black mug with haze highlights; neutrals keep their shading as haze tones.
+function mono(hex) {
+  const n = parseInt(hex.slice(1), 16)
+  const r = ((n >> 16) & 255) / 255
+  const g = ((n >> 8) & 255) / 255
+  const b = (n & 255) / 255
+  const max = Math.max(r, g, b)
+  const min = Math.min(r, g, b)
+  const l = (max + min) / 2
+  const s = max === min ? 0 : (max - min) / (1 - Math.abs(2 * l - 1))
+  if (s >= 0.28) {
+    if (l < 0.46) return '#000000'
+    if (l < 0.6) return '#1F1F1F'
+    if (l < 0.76) return '#D1D2DE'
+    return '#FFFFFF'
+  }
+  if (l < 0.1) return '#000000'
+  if (l < 0.25) return '#1F1F1F'
+  if (l < 0.42) return '#6E6F80'
+  if (l < 0.6) return '#9FA0B2'
+  if (l < 0.82) return '#D1D2DE'
+  if (l < 0.93) return '#E3E3E3'
+  return '#FFFFFF'
+}
+
+export const C = Object.fromEntries(Object.entries(RAW).map(([name, hex]) => [name, mono(hex)]))
 
 export class Canvas {
   constructor(width, height) {

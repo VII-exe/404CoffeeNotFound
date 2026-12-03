@@ -9,7 +9,10 @@ export const LANGUAGES: readonly Lang[] = ['pt-BR', 'en']
 export interface ProductText {
   name: string
   description: string
+  /** Alt text of the illustration shown on the front of the card. */
   imageAlt: string
+  /** Alt text of the real photograph shown on the back of the card. */
+  photoAlt: string
 }
 
 export type TerminalKind = 'command' | 'output' | 'status'
@@ -48,43 +51,65 @@ const ptBR = {
     closeMenu: 'Fechar menu',
     siteMenu: 'Menu do site',
     systemStatus: 'Status do sistema: café não encontrado',
+    scrollProgress: 'Progresso da leitura',
   },
 
   hero: {
+    /** The brand name, stacked: 404 COFFEE NOT FOUND. */
+    title: ['404', 'COFFEE', 'NOT', 'FOUND'],
     status: 'Status do sistema: café não encontrado',
-    hours: 'Aberto de seg a sex a partir das 07:00',
-    titleFirst: 'Café não encontrado.',
-    titleSecond: 'Por favor, passe outro.',
+    tagline: 'Café não encontrado. Por favor, passe outro.',
     support: 'A página que você procura pode ter se perdido. Mas o seu café está bem aqui.',
+    hours: 'Aberto de seg a sex a partir das 07:00',
     explore: 'Explorar cardápio',
     find: 'Encontrar nosso café',
-    brewing: 'Preparando…',
+    windowControls: {
+      groupLabel: 'Controles da janela',
+      minimize: 'Minimizar: ir para o cardápio',
+      maximize: 'Tela cheia',
+      close: 'Fechar janela',
+    },
+    closeDialog: {
+      bar: 'Erro 404',
+      heading: 'Esta janela não pode ser fechada.',
+      p1: 'O café nunca fecha esta janela. A cafeteria fecha às 19:00, mas a página fica por aqui.',
+      p2: 'Quando quiser, é só descer até o cardápio.',
+    },
+  },
+
+  strip: {
+    found: 'Café encontrado!',
   },
 
   menu: {
     title: 'Cardápio de cafés',
     add: (name: string) => `Adicionar ${name}`,
     added: 'Adicionado',
+    showPhoto: (name: string) => `Ver a foto real de ${name}`,
     products: {
       espresso: {
         name: 'Espresso',
         description: 'Uma dose curta e densa, com final de avelã. 30 ml.',
-        imageAlt: 'Espresso em uma xícara azul-cobalto sobre um pires branco',
+        imageAlt: 'Xícara de espresso em pixel art, preta, sobre um pires',
+        photoAlt: 'Espresso com crema visto de cima, em uma xícara branca sobre um pires preto',
       },
       cappuccino: {
         name: 'Cappuccino',
         description: 'Espresso, leite vaporizado e uma camada espessa de espuma. 180 ml.',
-        imageAlt: 'Cappuccino com um coração na espuma, em uma xícara amarelo-manteiga',
+        imageAlt: 'Cappuccino em pixel art, com um coração na espuma',
+        photoAlt: 'Cappuccino com desenho de folha na espuma, em uma xícara branca',
       },
       latte: {
         name: 'Latte',
         description: 'Duas doses em uma caneca alta de leite aveludado. 300 ml.',
-        imageAlt: 'Latte com desenho de folha em uma caneca alta verde-sálvia',
+        imageAlt: 'Latte em pixel art, em uma caneca alta preta com desenho de folha',
+        photoAlt: 'Barista segurando uma xícara de latte com latte art em forma de coração',
       },
       'cold-brew': {
         name: 'Cold Brew',
         description: 'Extraído por 18 horas e servido com gelo. 350 ml.',
-        imageAlt: 'Cold brew com gelo em um copo alto com canudo vermelho',
+        imageAlt: 'Cold brew em pixel art, em um copo alto com gelo e canudo',
+        photoAlt: 'Copo alto de café gelado com cubos de gelo e um canudo preto',
       },
     } satisfies Record<ProductId, ProductText>,
   },
@@ -100,7 +125,7 @@ const ptBR = {
       'Torramos em pequenos lotes, coamos com cuidado e deixamos a música baixa. Sem notificações, sem reunião de status, sem abas abertas. Só uma mesa, uma xícara e uma pausa que vale a pena.',
     ],
     storefrontAlt:
-      'Fachada do café: um toldo listrado vermelho sob uma placa com o nome 404COFFEENOTFOUND, uma vitrine cheia de canecas e uma porta escura',
+      'Fachada do café em pixel art: um toldo listrado sob uma placa com o nome 404COFFEENOTFOUND, uma vitrine cheia de canecas e uma porta escura',
   },
 
   developers: {
@@ -131,11 +156,11 @@ const ptBR = {
     scenes: [
       {
         caption: 'Um espaço aconchegante',
-        alt: 'Um canto aconchegante com poltrona vermelha, um abajur amarelo, uma mesa lateral e uma janela',
+        alt: 'Um canto aconchegante em pixel art, com poltrona, abajur, mesa lateral e uma janela',
       },
       {
         caption: 'Mesas para trabalhar',
-        alt: 'Uma mesa comprida de madeira com dois notebooks, canecas, uma régua de tomadas e luminárias pendentes',
+        alt: 'Uma mesa comprida com dois notebooks, canecas, uma régua de tomadas e luminárias pendentes',
       },
       {
         caption: 'Café sendo preparado',
@@ -143,7 +168,7 @@ const ptBR = {
       },
       {
         caption: 'Espaço para reuniões e estudo',
-        alt: 'Uma mesa de reunião diante de um quadro branco cheio de post-its coloridos',
+        alt: 'Uma mesa de reunião diante de um quadro branco cheio de post-its',
       },
     ],
   },
@@ -160,8 +185,7 @@ const ptBR = {
     openMap: 'Abrir mapa',
     whatsapp: 'Conversar no WhatsApp',
     demoNote: 'Conteúdo de demonstração: este café, o endereço e os contatos são fictícios.',
-    mapAlt:
-      'Mapa em pixel art do bairro, com um alfinete vermelho marcando o café entre um parque e um rio',
+    mapAlt: 'Mapa em pixel art do bairro, com um alfinete marcando o café entre um parque e um rio',
     errorBar: 'Erro 404',
     close: 'Fechar',
     mapDialog: {
@@ -184,6 +208,7 @@ const ptBR = {
     tagline: 'Café não encontrado. Por favor, passe outro.',
     legal: (year: number, name: string) =>
       `© ${year} ${name}. Um café fictício criado como projeto de portfólio frontend: o endereço, os horários e os contatos são conteúdo de demonstração.`,
+    photoCredits: 'Fotos dos cafés',
   },
 
   cart: {
@@ -253,43 +278,64 @@ const en: Messages = {
     closeMenu: 'Close menu',
     siteMenu: 'Site menu',
     systemStatus: 'System status: coffee not found',
+    scrollProgress: 'Reading progress',
   },
 
   hero: {
+    title: ['404', 'COFFEE', 'NOT', 'FOUND'],
     status: 'System status: coffee not found',
-    hours: 'Open Mon–Fri from 07:00',
-    titleFirst: 'Coffee not found.',
-    titleSecond: 'Please brew again.',
+    tagline: 'Coffee not found. Please brew again.',
     support: 'The page you’re looking for may be lost. But your coffee is right here.',
+    hours: 'Open Mon–Fri from 07:00',
     explore: 'Explore menu',
     find: 'Find our coffee',
-    brewing: 'Brewing…',
+    windowControls: {
+      groupLabel: 'Window controls',
+      minimize: 'Minimize: go to the menu',
+      maximize: 'Full screen',
+      close: 'Close window',
+    },
+    closeDialog: {
+      bar: 'Error 404',
+      heading: 'This window cannot be closed.',
+      p1: 'The coffee never closes this window. The café closes at 19:00, but the page stays right here.',
+      p2: 'Whenever you are ready, just scroll down to the menu.',
+    },
+  },
+
+  strip: {
+    found: 'Coffee found!',
   },
 
   menu: {
     title: 'Coffee menu',
     add: (name: string) => `Add ${name}`,
     added: 'Added',
+    showPhoto: (name: string) => `See the real photo of ${name}`,
     products: {
       espresso: {
         name: 'Espresso',
         description: 'A short, dense shot with a hazelnut finish. 30 ml.',
-        imageAlt: 'Espresso in a cobalt-blue cup on a white saucer',
+        imageAlt: 'Pixel-art espresso in a black cup on a saucer',
+        photoAlt: 'Top view of an espresso with crema in a white cup on a black saucer',
       },
       cappuccino: {
         name: 'Cappuccino',
         description: 'Espresso, steamed milk and a thick cap of foam. 180 ml.',
-        imageAlt: 'Cappuccino with a heart in the foam, in a butter-yellow cup',
+        imageAlt: 'Pixel-art cappuccino with a heart in the foam',
+        photoAlt: 'Cappuccino with leaf latte art in a white cup',
       },
       latte: {
         name: 'Latte',
         description: 'Two shots in a tall mug of silky milk. 300 ml.',
-        imageAlt: 'Latte with leaf art in a tall sage-green mug',
+        imageAlt: 'Pixel-art latte with leaf art in a tall black mug',
+        photoAlt: 'A barista holding a latte with heart-shaped latte art',
       },
       'cold-brew': {
         name: 'Cold Brew',
         description: 'Steeped for 18 hours and served over ice. 350 ml.',
-        imageAlt: 'Cold brew over ice in a tall glass with a red straw',
+        imageAlt: 'Pixel-art cold brew over ice in a tall glass with a straw',
+        photoAlt: 'Tall glass of iced coffee with ice cubes and a black straw',
       },
     },
   },
@@ -301,7 +347,7 @@ const en: Messages = {
       'We roast in small batches, pour with care and keep the music low. No notifications, no stand-ups, no tabs left open. Just a table, a cup and a pause worth taking.',
     ],
     storefrontAlt:
-      'The café storefront: a striped red awning under a sign that reads 404COFFEENOTFOUND, a window full of mugs and a dark door',
+      'The café storefront in pixel art: a striped awning under a sign that reads 404COFFEENOTFOUND, a window full of mugs and a dark door',
   },
 
   developers: {
@@ -332,11 +378,11 @@ const en: Messages = {
     scenes: [
       {
         caption: 'A cozy space',
-        alt: 'A cozy corner with a red armchair, a yellow floor lamp, a side table and a window',
+        alt: 'A cozy pixel-art corner with an armchair, a floor lamp, a side table and a window',
       },
       {
         caption: 'Tables for working',
-        alt: 'A long wooden table with two laptops, mugs, a power strip and pendant lamps',
+        alt: 'A long table with two laptops, mugs, a power strip and pendant lamps',
       },
       {
         caption: 'Coffee being brewed',
@@ -344,7 +390,7 @@ const en: Messages = {
       },
       {
         caption: 'Room for meetings and study',
-        alt: 'A meeting table in front of a whiteboard covered in colourful sticky notes',
+        alt: 'A meeting table in front of a whiteboard covered in sticky notes',
       },
     ],
   },
@@ -362,7 +408,7 @@ const en: Messages = {
     whatsapp: 'Chat on WhatsApp',
     demoNote: 'Demo content: this café, its address and its contacts are fictional.',
     mapAlt:
-      'Pixel-art map of the neighbourhood with a red pin marking the café between a park and a river',
+      'Pixel-art map of the neighbourhood with a pin marking the café between a park and a river',
     errorBar: 'Error 404',
     close: 'Close',
     mapDialog: {
@@ -385,6 +431,7 @@ const en: Messages = {
     tagline: 'Coffee not found. Please brew again.',
     legal: (year: number, name: string) =>
       `© ${year} ${name}. A fictional café built as a frontend portfolio project: the address, hours and contacts are demonstration content.`,
+    photoCredits: 'Coffee photos',
   },
 
   cart: {

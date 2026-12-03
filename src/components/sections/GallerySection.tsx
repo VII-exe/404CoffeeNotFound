@@ -13,20 +13,20 @@ export function GallerySection() {
   const { gallery } = t
 
   return (
-    <section id="space" aria-labelledby="space-title" className="scroll-mt-16">
+    <section id="space" aria-labelledby="space-title" className="scroll-mt-[4.5rem]">
       <div className="wrap py-20 sm:py-24">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <h2 id="space-title" className="font-pixel text-[1.625rem] font-semibold sm:text-4xl">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <h2 id="space-title" className="h-display">
             {gallery.title}
           </h2>
-          <p className="max-w-md text-lg text-ink-soft">{gallery.text}</p>
+          <p className="bit max-w-md text-[0.9375rem] leading-snug text-ink-soft">{gallery.text}</p>
         </div>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-6">
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8">
           {gallery.scenes.map((scene, index) => (
             <li key={sceneImages[index]}>
               <Reveal delay={index * 70} className="h-full">
-                <figure className="h-full border-2 border-ink bg-white">
+                <figure className="h-full border-[3px] border-ink bg-white shadow-[6px_5px_0_var(--color-haze-deep)]">
                   <img
                     src={sceneImages[index]}
                     alt={scene.alt}
@@ -34,9 +34,9 @@ export function GallerySection() {
                     height={80}
                     loading="lazy"
                     decoding="async"
-                    className="block w-full border-b-2 border-ink"
+                    className="block w-full border-b-[3px] border-ink"
                   />
-                  <figcaption className="px-4 py-3 text-base font-medium">
+                  <figcaption className="bit px-4 py-3 text-[0.9375rem]">
                     {scene.caption}
                   </figcaption>
                 </figure>

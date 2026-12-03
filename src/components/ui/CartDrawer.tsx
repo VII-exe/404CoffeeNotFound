@@ -1,10 +1,10 @@
 import { Minus, Plus, Trash2, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { RetroButton, RetroLink } from '@/components/ui/RetroButton'
-import espressoImage from '@/assets/images/404coffeenotfound-espresso.svg'
 import { useCart } from '@/hooks/useCart'
 import { useI18n } from '@/hooks/useI18n'
 import { useModalDialog } from '@/hooks/useModalDialog'
+import { cssVars } from '@/lib/css'
 
 interface Receipt {
   code: string
@@ -48,8 +48,8 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
     // The backdrop click is a mouse shortcut; Escape and the close button cover the keyboard.
     <dialog ref={ref} className="sheet" aria-labelledby="order-title" onClick={onBackdropClick}>
       <div className="flex h-full flex-col">
-        <div className="on-dark flex items-center justify-between gap-4 border-b-2 border-ink bg-ink px-4 py-3 text-white">
-          <h2 id="order-title" className="font-pixel text-xl font-semibold">
+        <div className="on-dark flex items-center justify-between gap-4 border-b-[3px] border-ink bg-ink px-4 py-3 text-white">
+          <h2 id="order-title" className="font-pixel text-[0.875rem]">
             {cart.title}
           </h2>
           <RetroButton variant="ghost" size="icon" onClick={close} aria-label={cart.close}>
@@ -64,13 +64,22 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               tabIndex={-1}
               role="status"
               aria-labelledby="receipt-title"
-              className="flex h-full flex-col items-center justify-center gap-4 py-8 text-center outline-none"
+              className="flex h-full flex-col items-center justify-center gap-5 py-8 text-center outline-none"
             >
-              <img src={espressoImage} alt="" width={56} height={56} className="w-28" />
-              <h3 id="receipt-title" className="font-pixel text-2xl font-semibold">
+              <div className="relative grid place-items-center pt-10" aria-hidden="true">
+                <span
+                  className="sprite sprite-firework sprite-once absolute top-0"
+                  style={cssVars({ '--scale': 5, '--dur': '1100ms' })}
+                />
+                <span
+                  className="sprite sprite-mascot-walk sprite-hop"
+                  style={cssVars({ '--scale': 5 })}
+                />
+              </div>
+              <h3 id="receipt-title" className="font-pixel text-[0.875rem] leading-relaxed">
                 {cart.receiptHeading(receipt.code)}
               </h3>
-              <p className="max-w-[20rem] text-ink-soft">
+              <p className="max-w-[20rem] text-[0.6875rem] leading-loose text-ink-soft">
                 {cart.receiptText(cart.item(receipt.itemCount), formatPrice(receipt.totalInCents))}
               </p>
               <RetroButton variant="primary" onClick={close}>
@@ -78,10 +87,16 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               </RetroButton>
             </div>
           ) : items.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center gap-4 py-8 text-center">
-              <img src={espressoImage} alt="" width={56} height={56} className="w-28" />
-              <h3 className="font-pixel text-2xl font-semibold">{cart.emptyHeading}</h3>
-              <p className="max-w-[18rem] text-ink-soft">{cart.emptyText}</p>
+            <div className="flex h-full flex-col items-center justify-center gap-5 py-8 text-center">
+              <span
+                className="sprite sprite-mascot-idle sprite-blink"
+                style={cssVars({ '--scale': 5 })}
+                aria-hidden="true"
+              />
+              <h3 className="font-pixel text-[0.875rem] leading-relaxed">{cart.emptyHeading}</h3>
+              <p className="max-w-[18rem] text-[0.6875rem] leading-loose text-ink-soft">
+                {cart.emptyText}
+              </p>
               <RetroLink href="#menu" variant="primary" onClick={close}>
                 {cart.seeMenu}
               </RetroLink>
@@ -93,30 +108,30 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                 return (
                   <li
                     key={product.id}
-                    className="grid grid-cols-[4.5rem_1fr] gap-4 border-b border-line py-4"
+                    className="grid grid-cols-[4.5rem_1fr] gap-4 border-b-[3px] border-ink py-5"
                   >
-                    <div className="border-2 border-ink bg-sand">
+                    <div className="border-[3px] border-ink bg-fog">
                       <img src={product.image} alt="" width={56} height={56} className="w-full" />
                     </div>
                     <div className="flex flex-col gap-3">
                       <div className="flex items-baseline justify-between gap-3">
-                        <p className="font-pixel text-lg leading-none font-semibold">{name}</p>
+                        <p className="font-pixel text-[0.6875rem] leading-snug">{name}</p>
                         <p className="price">{formatPrice(product.priceInCents * quantity)}</p>
                       </div>
                       <div className="flex items-center justify-between gap-3">
                         <div
                           role="group"
                           aria-label={cart.quantityOf(name)}
-                          className="flex items-center"
+                          className="flex items-center gap-1"
                         >
                           <RetroButton
                             size="icon"
                             aria-label={cart.decrease(name)}
                             onClick={() => setQuantity(product.id, quantity - 1)}
                           >
-                            <Minus size={18} aria-hidden="true" />
+                            <Minus size={16} aria-hidden="true" />
                           </RetroButton>
-                          <span className="w-10 text-center font-pixel text-lg tabular-nums">
+                          <span className="w-9 text-center font-pixel text-[0.75rem] tabular-nums">
                             {quantity}
                           </span>
                           <RetroButton
@@ -124,7 +139,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                             aria-label={cart.increase(name)}
                             onClick={() => setQuantity(product.id, quantity + 1)}
                           >
-                            <Plus size={18} aria-hidden="true" />
+                            <Plus size={16} aria-hidden="true" />
                           </RetroButton>
                         </div>
                         <RetroButton
@@ -133,7 +148,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                           onClick={() => remove(product.id)}
                           aria-label={cart.removeFrom(name)}
                         >
-                          <Trash2 size={18} aria-hidden="true" /> {cart.remove}
+                          <Trash2 size={16} aria-hidden="true" /> {cart.remove}
                         </RetroButton>
                       </div>
                     </div>
@@ -145,15 +160,17 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
         </div>
 
         {!receipt && items.length > 0 && (
-          <div className="flex flex-col gap-3 border-t-2 border-ink bg-sand px-4 py-4">
-            <div className="flex items-baseline justify-between">
-              <p className="text-ink-soft">{cart.total(cart.item(itemCount))}</p>
-              <p className="price text-2xl">{formatPrice(totalInCents)}</p>
+          <div className="flex flex-col gap-4 border-t-[3px] border-ink bg-haze px-4 py-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="bit text-[0.9375rem] text-ink-soft">
+                {cart.total(cart.item(itemCount))}
+              </p>
+              <p className="price text-[0.875rem]">{formatPrice(totalInCents)}</p>
             </div>
             <RetroButton variant="primary" block onClick={placeOrder}>
               {cart.placeOrder}
             </RetroButton>
-            <div className="flex items-center justify-between gap-3 text-sm text-ink-soft">
+            <div className="bit flex items-center justify-between gap-3 text-[0.8125rem] text-ink-soft">
               <p>{cart.demoCheckout}</p>
               <button type="button" className="link-draw text-ink" onClick={clear}>
                 {cart.clear}

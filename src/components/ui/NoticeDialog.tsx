@@ -12,7 +12,7 @@ interface NoticeDialogProps {
   children: ReactNode
 }
 
-/** Small centred window used when a demo button has no real destination. */
+/** Small centred window used for the 404 jokes and when a demo button has no real destination. */
 export function NoticeDialog({
   open,
   onClose,
@@ -35,11 +35,13 @@ export function NoticeDialog({
           <span />
         </span>
       </div>
-      <div className="flex flex-col gap-4 p-5">
-        <h2 id={titleId} className="font-pixel text-2xl font-semibold">
+      <div className="flex flex-col gap-5 p-5">
+        <h2 id={titleId} className="font-pixel text-[0.875rem] leading-relaxed">
           {heading}
         </h2>
-        <div className="flex flex-col gap-3 text-ink-soft">{children}</div>
+        <div className="flex flex-col gap-4 text-[0.6875rem] leading-loose text-ink-soft">
+          {children}
+        </div>
         <RetroButton variant="primary" onClick={close} autoFocus>
           {closeLabel}
         </RetroButton>

@@ -11,7 +11,7 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
   ]
 
   return (
-    <div role="group" aria-label={t.language.groupLabel} className={`flex gap-1 ${className}`}>
+    <div role="group" aria-label={t.language.groupLabel} className={`flex gap-2 ${className}`}>
       {options.map((option) => (
         <RetroButton
           key={option.lang}
@@ -21,7 +21,6 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
           aria-label={`${option.short}, ${option.name}`}
           lang={option.htmlLang}
           onClick={() => setLang(option.lang)}
-          className="text-[0.9375rem]"
         >
           {option.short}
         </RetroButton>
